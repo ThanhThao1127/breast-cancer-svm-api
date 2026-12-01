@@ -2,7 +2,10 @@ from pathlib import Path
 import json
 import joblib
 import numpy as np
-
+import os
+import uuid
+import psycopg2
+from psycopg2.extras import Json
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from fastapi import Request
@@ -10,9 +13,8 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-# ============================================================
+
 # 1. Xác định đường dẫn đến thư mục gốc của dự án
-# ============================================================
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 
@@ -51,7 +53,40 @@ app.mount(
 templates = Jinja2Templates(
     directory=BASE_DIR / "templates"
 )
+def get_db_connection():
+    database_url = os.getenv("DATABASE_URL")
 
+    if not database_url:
+        raise RuntimeError("Chưa cấu hình DATABASE_URL")
+
+    return psycopg2.connect(database_url)
+
+
+def init_db():
+    conn = get_db_connection()
+
+    try:
+        with conn.cursor() as cur:
+            cur.execute("""
+                CREATE TABLE IF NOT EXISTS prediction_history (
+                    id BIGSERIAL PRIMARY KEY,
+                    prediction_code VARCHAR(30) UNIQUE NOT NULL,
+                    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+                    predicted_class INTEGER NOT NULL,
+                    predicted_label TEXT NOT NULL,
+                    probability_malignant DOUBLE PRECISION NOT NULL,
+                    probability_benign DOUBLE PRECISION NOT NULL,
+                    model_version TEXT,
+                    features JSONB NOT NULL
+                )
+            """)
+
+        conn.commit()
+    finally:
+        conn.close()
+@app.on_event("startup")
+def startup_event():
+    init_db()
 # ============================================================
 # 4. Mô hình dữ liệu đầu vào
 # ============================================================
@@ -178,20 +213,122 @@ def overview(request: Request):
         context={}
     )
 
-@app.get("/predict", response_class=HTMLResponse)
-def predict_page(request: Request):
-    return templates.TemplateResponse(
-        request=request,
-        name="predict.html",
-        context={}
+@app.post("/predict", response_model=PredictionResponse)
+def predict(payload: PredictionRequest):
+    x = build_vector(payload)
+
+    predicted_class = int(model.predict(x)[0])
+    probabilities = model.predict_proba(x)[0]
+
+    classes = list(model.named_steps["svc"].classes_)
+    p = {int(c): float(v) for c, v in zip(classes, probabilities)}
+
+    result = PredictionResponse(
+        predicted_class=predicted_class,
+        predicted_label=metadata["class_mapping"][str(predicted_class)],
+        probability_malignant=p[0],
+        probability_benign=p[1],
+        model_version=metadata["model_version"],
+        warning=metadata["warning"]
     )
 
+    prediction_code = "BC-" + uuid.uuid4().hex[:8].upper()
+
+    conn = get_db_connection()
+
+    try:
+        with conn.cursor() as cur:
+            cur.execute("""
+                INSERT INTO prediction_history (
+                    prediction_code,
+                    predicted_class,
+                    predicted_label,
+                    probability_malignant,
+                    probability_benign,
+                    model_version,
+                    features
+                )
+                VALUES (%s, %s, %s, %s, %s, %s, %s)
+            """, (
+                prediction_code,
+                result.predicted_class,
+                result.predicted_label,
+                result.probability_malignant,
+                result.probability_benign,
+                result.model_version,
+                Json(payload.features)
+            ))
+
+        conn.commit()
+
+    except Exception as e:
+        conn.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail="Không thể lưu lịch sử dự đoán vào cơ sở dữ liệu."
+        )
+
+    finally:
+        conn.close()
+
+    return result
+
 @app.get("/history", response_class=HTMLResponse)
-def history_page(request: Request):
+def history(request: Request):
+    conn = get_db_connection()
+
+    try:
+        with conn.cursor() as cur:
+            cur.execute("""
+                SELECT
+                    prediction_code,
+                    created_at,
+                    predicted_class,
+                    predicted_label,
+                    probability_malignant,
+                    probability_benign,
+                    model_version
+                FROM prediction_history
+                ORDER BY created_at DESC
+            """)
+
+            rows = cur.fetchall()
+
+    finally:
+        conn.close()
+
+    history_records = []
+
+    for row in rows:
+        history_records.append({
+            "prediction_code": row[0],
+            "created_at": row[1],
+            "predicted_class": row[2],
+            "predicted_label": row[3],
+            "probability_malignant": row[4],
+            "probability_benign": row[5],
+            "model_version": row[6]
+        })
+
+    total_predictions = len(history_records)
+    benign_count = sum(
+        1 for item in history_records
+        if item["predicted_class"] == 1
+    )
+    malignant_count = sum(
+        1 for item in history_records
+        if item["predicted_class"] == 0
+    )
+
     return templates.TemplateResponse(
-        request=request,
-        name="history.html",
-        context={}
+        "history.html",
+        {
+            "request": request,
+            "history_records": history_records,
+            "total_predictions": total_predictions,
+            "benign_count": benign_count,
+            "malignant_count": malignant_count
+        }
     )
 @app.get("/account", response_class=HTMLResponse)
 def account_page(request: Request):

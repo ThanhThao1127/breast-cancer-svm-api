@@ -3083,3 +3083,90 @@ margin-bottom: 22px;
     margin-top: 12px;
     line-height: 1.5;
 }
+
+/* ===== BẢNG LỊCH SỬ DỰ ĐOÁN ===== */
+
+.history-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+    border-radius: 14px;
+    border: 1px solid #f1e2e9;
+    background: #ffffff;
+}
+
+.history-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+.history-table thead {
+    background: #fff3f7;
+}
+
+.history-table th {
+    padding: 16px 14px;
+    color: #765565;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.history-table td {
+    padding: 16px 14px;
+    color: #65515b;
+    border-top: 1px solid #f5eaf0;
+    white-space: nowrap;
+}
+
+.history-table tbody tr:hover {
+    background: #fff9fb;
+}
+
+.history-table td strong {
+    color: #bd7897;
+    font-weight: 600;
+}
+
+/* Nhãn kết quả */
+
+.history-result {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.history-result.benign {
+    color: #38856b;
+    background: #e9f7f0;
+}
+
+.history-result.malignant {
+    color: #bd6280;
+    background: #fff0f4;
+}
+
+/* Ô tìm kiếm và bộ lọc */
+
+.history-tools input,
+.history-tools select {
+    min-height: 42px;
+    padding: 0 14px;
+    border: 1px solid #ead8e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #65515b;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    outline: none;
+}
+
+.history-tools input:focus,
+.history-tools select:focus {
+    border-color: #d99ab6;
+    box-shadow: 0 0 0 3px rgba(217, 154, 182, 0.12);
+}

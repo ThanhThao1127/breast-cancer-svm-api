@@ -10,9 +10,7 @@
 
 <body class="app-page">
 
-    <!-- THANH BÊN TRÁI: GIỮ GIỐNG DASHBOARD -->
     <aside class="sidebar">
-
         <div class="sidebar-brand">
             <div class="brand-icon">♡</div>
             <div>
@@ -23,45 +21,36 @@
 
         <p class="menu-label">MENU CHÍNH</p>
 
-
-<nav class="side-menu">
-    <a href="/dashboard" class="menu-item">
-        <span>⌂</span> Trang chủ
-    </a>
-
-    <a href="/overview" class="menu-item">
-        <span>♡</span> Tổng quan ung thư vú
-    </a>
-
-    <a href="/predict" class="menu-item">
-        <span>✿</span> Dự đoán SVM
-    </a>
-
-    <a href="/history" class="menu-item active">
-        <span>▤</span> Lịch sử dự đoán
-    </a>
-
-    <a href="/chatbot" class="menu-item">
-        <span>✧</span> Trợ lý AI
-    </a>
-
-    <a href="/account" class="menu-item">
-        <span>☻</span> Tài khoản
-    </a>
-</nav>
+        <nav class="side-menu">
+            <a href="/dashboard" class="menu-item">
+                <span>⌂</span> Trang chủ
+            </a>
+            <a href="/overview" class="menu-item">
+                <span>♡</span> Tổng quan ung thư vú
+            </a>
+            <a href="/predict" class="menu-item">
+                <span>✿</span> Dự đoán SVM
+            </a>
+            <a href="/history" class="menu-item active">
+                <span>▤</span> Lịch sử dự đoán
+            </a>
+            <a href="/chatbot" class="menu-item">
+                <span>✧</span> Trợ lý AI
+            </a>
+            <a href="/account" class="menu-item">
+                <span>☻</span> Tài khoản
+            </a>
+        </nav>
 
         <div class="sidebar-bottom">
             <div class="sidebar-note">
                 <span class="note-heart">♡</span>
                 <p>Quan tâm hôm nay,<br>khỏe mạnh ngày mai.</p>
             </div>
-
             <a href="/" class="logout-link">↪ Đăng xuất</a>
         </div>
-
     </aside>
 
-    <!-- NỘI DUNG BÊN PHẢI -->
     <main class="main-content">
 
         <header class="topbar">
@@ -79,7 +68,6 @@
             </div>
         </header>
 
-        <!-- GIỚI THIỆU -->
         <section class="history-intro">
             <div>
                 <h2>Theo dõi lịch sử dự đoán</h2>
@@ -101,7 +89,7 @@
                 <div class="history-stat-icon pink">♡</div>
                 <div>
                     <p>Tổng số lần dự đoán</p>
-                    <h2>0</h2>
+                    <h2>{{ total_predictions }}</h2>
                 </div>
             </div>
 
@@ -109,7 +97,7 @@
                 <div class="history-stat-icon green">✓</div>
                 <div>
                     <p>Benign (Lành tính)</p>
-                    <h2>0</h2>
+                    <h2>{{ benign_count }}</h2>
                 </div>
             </div>
 
@@ -117,7 +105,7 @@
                 <div class="history-stat-icon purple">✿</div>
                 <div>
                     <p>Malignant (Ác tính)</p>
-                    <h2>0</h2>
+                    <h2>{{ malignant_count }}</h2>
                 </div>
             </div>
 
@@ -129,26 +117,86 @@
             <div class="history-section-heading">
                 <div>
                     <h2>Danh sách dự đoán</h2>
-                    <p>Các kết quả dự đoán của bạn sẽ được lưu tại đây.</p>
+                    <p>Các kết quả được lưu trong cơ sở dữ liệu PostgreSQL.</p>
                 </div>
             </div>
+
+            {% if history_records %}
 
             <div class="history-tools">
                 <input
                     type="text"
                     id="historySearch"
                     placeholder="Tìm kiếm mã dự đoán..."
-                    disabled
                 >
 
-                <select id="historyFilter" disabled>
+                <select id="historyFilter">
                     <option value="all">Tất cả kết quả</option>
                     <option value="benign">Benign - Lành tính</option>
                     <option value="malignant">Malignant - Ác tính</option>
                 </select>
             </div>
 
-            <!-- TRẠNG THÁI CHƯA CÓ DỮ LIỆU -->
+            <div class="history-table-wrapper">
+                <table class="history-table" id="historyTable">
+                    <thead>
+                        <tr>
+                            <th>Mã dự đoán</th>
+                            <th>Ngày giờ</th>
+                            <th>Kết quả</th>
+                            <th>Xác suất ác tính</th>
+                            <th>Xác suất lành tính</th>
+                            <th>Phiên bản SVM</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in history_records %}
+                        <tr
+                            data-code="{{ item.prediction_code }}"
+                            data-result="{{ 'malignant' if item.predicted_class == 0 else 'benign' }}"
+                        >
+                            <td>
+                                <strong>{{ item.prediction_code }}</strong>
+                            </td>
+
+                            <td>
+                                {{ item.created_at.strftime('%d/%m/%Y %H:%M:%S') }}
+                            </td>
+
+                            <td>
+                                {% if item.predicted_class == 0 %}
+                                    <span class="history-result malignant">
+                                        Ác tính
+                                    </span>
+                                {% else %}
+                                    <span class="history-result benign">
+                                        Lành tính
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ "%.2f"|format(item.probability_malignant * 100) }}%
+                            </td>
+
+                            <td>
+                                {{ "%.2f"|format(item.probability_benign * 100) }}%
+                            </td>
+
+                            <td>{{ item.model_version }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="historyNoResult" style="display:none; text-align:center; padding:20px;">
+                Không tìm thấy kết quả phù hợp.
+            </p>
+
+            {% else %}
+
             <div class="history-empty-state">
                 <div class="history-empty-icon">▤</div>
                 <h3>Chưa có lịch sử dự đoán</h3>
@@ -161,9 +209,10 @@
                 </a>
             </div>
 
+            {% endif %}
+
         </section>
 
-        <!-- LƯU Ý -->
         <div class="history-warning">
             <strong>♡ Lưu ý quan trọng</strong>
             <p>
@@ -178,6 +227,51 @@
         </footer>
 
     </main>
+
+    <script>
+        const searchInput = document.getElementById("historySearch");
+        const filterSelect = document.getElementById("historyFilter");
+        const tableRows = document.querySelectorAll("#historyTable tbody tr");
+        const noResult = document.getElementById("historyNoResult");
+
+        function filterHistory() {
+            if (!searchInput || !filterSelect) return;
+
+            const keyword = searchInput.value.toLowerCase().trim();
+            const selectedFilter = filterSelect.value;
+
+            let visibleCount = 0;
+
+            tableRows.forEach(row => {
+                const code = row.dataset.code.toLowerCase();
+                const result = row.dataset.result;
+
+                const matchesSearch = code.includes(keyword);
+                const matchesFilter =
+                    selectedFilter === "all" ||
+                    selectedFilter === result;
+
+                const visible = matchesSearch && matchesFilter;
+
+                row.style.display = visible ? "" : "none";
+
+                if (visible) visibleCount++;
+            });
+
+            if (noResult) {
+                noResult.style.display =
+                    visibleCount === 0 ? "block" : "none";
+            }
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener("input", filterHistory);
+        }
+
+        if (filterSelect) {
+            filterSelect.addEventListener("change", filterHistory);
+        }
+    </script>
 
 </body>
 </html>
