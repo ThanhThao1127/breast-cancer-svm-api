@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch sử dự đoán | BreastCare</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="app-page">
+
+    <!-- THANH BÊN TRÁI: GIỮ GIỐNG DASHBOARD -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">♡</div>
+            <div>
+                <h2>BreastCare</h2>
+                <p>Chăm sóc từ sự thấu hiểu</p>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU CHÍNH</p>
+
+
+<nav class="side-menu">
+    <a href="/dashboard" class="menu-item">
+        <span>⌂</span> Trang chủ
+    </a>
+
+    <a href="/overview" class="menu-item">
+        <span>♡</span> Tổng quan ung thư vú
+    </a>
+
+    <a href="/predict" class="menu-item">
+        <span>✿</span> Dự đoán SVM
+    </a>
+
+    <a href="/history" class="menu-item active">
+        <span>▤</span> Lịch sử dự đoán
+    </a>
+
+    <a href="/chatbot" class="menu-item">
+        <span>✧</span> Trợ lý AI
+    </a>
+
+    <a href="/account" class="menu-item">
+        <span>☻</span> Tài khoản
+    </a>
+</nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span class="note-heart">♡</span>
+                <p>Quan tâm hôm nay,<br>khỏe mạnh ngày mai.</p>
+            </div>
+
+            <a href="/" class="logout-link">↪ Đăng xuất</a>
+        </div>
+
+    </aside>
+
+    <!-- NỘI DUNG BÊN PHẢI -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">BreastCare / Lịch sử dự đoán</p>
+                <h1>Lịch sử dự đoán</h1>
+            </div>
+
+            <div class="welcome-user">
+                <div class="user-avatar">♡</div>
+                <div>
+                    <strong>Xin chào!</strong>
+                    <p>Chào mừng bạn đến với BreastCare</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- GIỚI THIỆU -->
+        <section class="history-intro">
+            <div>
+                <h2>Theo dõi lịch sử dự đoán</h2>
+                <p>
+                    Xem lại các kết quả phân loại từ mô hình SVM
+                    sau mỗi lần bạn thực hiện dự đoán.
+                </p>
+            </div>
+
+            <a href="/predict" class="history-new-button">
+                + Dự đoán mới
+            </a>
+        </section>
+
+        <!-- THỐNG KÊ -->
+        <section class="history-stats">
+
+            <div class="history-stat-card">
+                <div class="history-stat-icon pink">♡</div>
+                <div>
+                    <p>Tổng số lần dự đoán</p>
+                    <h2>0</h2>
+                </div>
+            </div>
+
+            <div class="history-stat-card">
+                <div class="history-stat-icon green">✓</div>
+                <div>
+                    <p>Benign (Lành tính)</p>
+                    <h2>0</h2>
+                </div>
+            </div>
+
+            <div class="history-stat-card">
+                <div class="history-stat-icon purple">✿</div>
+                <div>
+                    <p>Malignant (Ác tính)</p>
+                    <h2>0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- DANH SÁCH LỊCH SỬ -->
+        <section class="history-content">
+
+            <div class="history-section-heading">
+                <div>
+                    <h2>Danh sách dự đoán</h2>
+                    <p>Các kết quả dự đoán của bạn sẽ được lưu tại đây.</p>
+                </div>
+            </div>
+
+            <div class="history-tools">
+                <input
+                    type="text"
+                    id="historySearch"
+                    placeholder="Tìm kiếm mã dự đoán..."
+                    disabled
+                >
+
+                <select id="historyFilter" disabled>
+                    <option value="all">Tất cả kết quả</option>
+                    <option value="benign">Benign - Lành tính</option>
+                    <option value="malignant">Malignant - Ác tính</option>
+                </select>
+            </div>
+
+            <!-- TRẠNG THÁI CHƯA CÓ DỮ LIỆU -->
+            <div class="history-empty-state">
+                <div class="history-empty-icon">▤</div>
+                <h3>Chưa có lịch sử dự đoán</h3>
+                <p>
+                    Bạn chưa thực hiện dự đoán nào.
+                    Hãy trải nghiệm mô hình SVM để xem kết quả tại đây.
+                </p>
+                <a href="/predict" class="history-new-button">
+                    Bắt đầu dự đoán
+                </a>
+            </div>
+
+        </section>
+
+        <!-- LƯU Ý -->
+        <div class="history-warning">
+            <strong>♡ Lưu ý quan trọng</strong>
+            <p>
+                Kết quả phân loại và xác suất do mô hình học máy SVM ước lượng,
+                chỉ phục vụ mục đích học tập và minh họa.
+                Đây không phải kết quả chẩn đoán y khoa.
+            </p>
+        </div>
+
+        <footer class="page-footer">
+            © 2026 BreastCare · Educational Demonstration
+        </footer>
+
+    </main>
+
+</body>
+</html>

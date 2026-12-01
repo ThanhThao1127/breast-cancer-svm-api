@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài khoản | BreastCare</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="app-page">
+
+    <!-- THANH BÊN TRÁI -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">♡</div>
+            <div>
+                <h2>BreastCare</h2>
+                <p>Chăm sóc từ sự thấu hiểu</p>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU CHÍNH</p>
+
+
+<nav class="side-menu">
+    <a href="/dashboard" class="menu-item">
+        <span>⌂</span> Trang chủ
+    </a>
+
+    <a href="/overview" class="menu-item">
+        <span>♡</span> Tổng quan ung thư vú
+    </a>
+
+    <a href="/predict" class="menu-item">
+        <span>✿</span> Dự đoán SVM
+    </a>
+
+    <a href="/history" class="menu-item">
+        <span>▤</span> Lịch sử dự đoán
+    </a>
+
+    <a href="/chatbot" class="menu-item">
+        <span>✧</span> Trợ lý AI
+    </a>
+
+    <a href="/account" class="menu-item active">
+        <span>☻</span> Tài khoản
+    </a>
+</nav>
+
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span class="note-heart">♡</span>
+                <p>Quan tâm hôm nay,<br>khỏe mạnh ngày mai.</p>
+            </div>
+
+            <a href="/" class="logout-link">↪ Đăng xuất</a>
+        </div>
+
+    </aside>
+
+    <!-- NỘI DUNG BÊN PHẢI -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">BreastCare / Tài khoản</p>
+                <h1>Tài khoản</h1>
+            </div>
+
+            <div class="welcome-user">
+                <div class="user-avatar">♡</div>
+                <div>
+                    <strong>Xin chào!</strong>
+                    <p>Chào mừng bạn đến với BreastCare</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- THÔNG TIN TÀI KHOẢN -->
+        <section class="account-profile">
+
+            <div class="account-avatar">☻</div>
+
+            <div class="account-profile-info">
+                <h2>Tài khoản của tôi</h2>
+                <p>Quản lý thông tin và bảo mật tài khoản BreastCare</p>
+                <span class="account-status">Tài khoản demo</span>
+            </div>
+
+        </section>
+
+        <!-- THÔNG TIN CÁ NHÂN -->
+        <section class="account-card">
+
+            <div class="account-card-heading">
+                <span>♡</span>
+                <div>
+                    <h2>Thông tin tài khoản</h2>
+                    <p>Thông tin đăng nhập hiện tại của bạn</p>
+                </div>
+            </div>
+
+            <div class="account-info-group">
+                <label>Tên đăng nhập</label>
+                <input type="text" value="admin" readonly>
+            </div>
+
+        </section>
+
+        <!-- ĐỔI MẬT KHẨU -->
+        <section class="account-card">
+
+            <div class="account-card-heading">
+                <span>♧</span>
+                <div>
+                    <h2>Bảo mật tài khoản</h2>
+                    <p>Thay đổi mật khẩu để bảo vệ tài khoản của bạn</p>
+                </div>
+            </div>
+
+            <form id="changePasswordForm">
+
+                <div class="account-info-group">
+                    <label for="currentPassword">Mật khẩu hiện tại</label>
+                    <input
+                        type="password"
+                        id="currentPassword"
+                        placeholder="Nhập mật khẩu hiện tại"
+                        required
+                    >
+                </div>
+
+                <div class="account-info-group">
+                    <label for="newPassword">Mật khẩu mới</label>
+                    <input
+                        type="password"
+                        id="newPassword"
+                        placeholder="Nhập mật khẩu mới"
+                        required
+                    >
+                </div>
+
+                <div class="account-info-group">
+                    <label for="confirmNewPassword">Xác nhận mật khẩu mới</label>
+                    <input
+                        type="password"
+                        id="confirmNewPassword"
+                        placeholder="Nhập lại mật khẩu mới"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="account-save-button">
+                    Cập nhật mật khẩu
+                </button>
+
+                <p id="changePasswordMessage"></p>
+
+            </form>
+
+        </section>
+
+        <footer class="page-footer">
+            © 2026 BreastCare · Educational Demonstration
+        </footer>
+
+    </main>
+
+</body>
+</html>

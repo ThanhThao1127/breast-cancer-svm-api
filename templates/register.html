@@ -1,0 +1,76 @@
+ 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký | BreastCare</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <div class="login-info">
+            <div class="brand">BreastCare</div>
+
+            <h1>Chăm sóc sức khỏe<br>từ sự thấu hiểu</h1>
+
+            <p>
+                Tìm hiểu về ung thư vú, khám phá kiến thức sức khỏe
+                và trải nghiệm mô hình dự đoán SVM phục vụ học tập.
+            </p>
+        </div>
+
+        <div class="login-form">
+
+            <h2>Tạo tài khoản</h2>
+
+            <p class="form-description">
+                Đăng ký để bắt đầu sử dụng BreastCare
+            </p>
+
+            <form id="registerForm">
+
+                <label for="regUsername">Tên đăng nhập</label>
+                <input
+                    type="text"
+                    id="regUsername"
+                    placeholder="Nhập tên đăng nhập"
+                    required
+                >
+
+                <label for="regPassword">Mật khẩu</label>
+                <input
+                    type="password"
+                    id="regPassword"
+                    placeholder="Nhập mật khẩu"
+                    required
+                >
+
+                <label for="confirmPassword">Xác nhận mật khẩu</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Nhập lại mật khẩu"
+                    required
+                >
+
+                <button type="submit">Đăng ký</button>
+
+                <p id="registerMessage"></p>
+
+            </form>
+
+            <p class="register-text">
+                Đã có tài khoản?
+                <a href="/">Đăng nhập</a>
+            </p>
+
+        </div>
+
+    </div>
+<script src="/static/script.js"></script>
+</body>
+</html>

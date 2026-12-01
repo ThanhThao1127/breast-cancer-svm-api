@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trợ lý AI | BreastCare</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="app-page">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">♡</div>
+            <div>
+                <h2>BreastCare</h2>
+                <p>Chăm sóc từ sự thấu hiểu</p>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU CHÍNH</p>
+
+        <nav class="side-menu">
+            <a href="/dashboard" class="menu-item">
+                <span>⌂</span> Trang chủ
+            </a>
+
+            <a href="/overview" class="menu-item">
+                <span>♡</span> Tổng quan ung thư vú
+            </a>
+
+            <a href="/predict" class="menu-item">
+                <span>✿</span> Dự đoán SVM
+            </a>
+
+            <a href="/history" class="menu-item">
+                <span>▤</span> Lịch sử dự đoán
+            </a>
+
+            <a href="/chatbot" class="menu-item active">
+                <span>✧</span> Trợ lý AI
+            </a>
+
+            <a href="/account" class="menu-item">
+                <span>☻</span> Tài khoản
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span class="note-heart">♡</span>
+                <p>Quan tâm hôm nay,<br>khỏe mạnh ngày mai.</p>
+            </div>
+
+            <a href="/" class="logout-link">↪ Đăng xuất</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">BreastCare / Trợ lý AI</p>
+                <h1>Trợ lý AI</h1>
+            </div>
+
+            <div class="welcome-user">
+                <div class="user-avatar">♡</div>
+                <div>
+                    <strong>Xin chào!</strong>
+                    <p>Chào mừng bạn đến với BreastCare</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="chatbot-intro">
+            <div>
+                <span class="hero-tag">♡ ĐỒNG HÀNH CÙNG BẠN</span>
+                <h2>Trợ lý sức khỏe BreastCare</h2>
+                <p>
+                    Hãy đặt câu hỏi để tìm hiểu thêm về ung thư vú,
+                    tầm soát và lối sống lành mạnh.
+                </p>
+            </div>
+        </section>
+
+        <section class="chatbot-container">
+
+            <div class="chatbot-header">
+                <div class="chatbot-avatar">✧</div>
+                <div>
+                    <h3>BreastCare Assistant</h3>
+                    <p>Trợ lý giải đáp kiến thức sức khỏe</p>
+                </div>
+            </div>
+
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="chat-message bot-message">
+                    <div class="message-avatar">♡</div>
+                    <div class="message-content">
+                        Xin chào! Mình là trợ lý BreastCare.
+                        Bạn có thể chọn một câu hỏi gợi ý bên dưới
+                        hoặc nhập câu hỏi mà bạn muốn tìm hiểu nhé!
+                    </div>
+                </div>
+            </div>
+
+            <div class="chatbot-questions">
+                <h3>Câu hỏi thường gặp</h3>
+
+                <div class="question-list">
+                    <button class="question-item">1. Ung thư vú là gì và bệnh hình thành như thế nào?</button>
+                    <button class="question-item">2. Những yếu tố nào có thể làm tăng nguy cơ mắc ung thư vú?</button>
+                    <button class="question-item">3. Làm thế nào để nhận biết những thay đổi bất thường ở vú?</button>
+                    <button class="question-item">4. Nam giới có thể mắc ung thư vú không?</button>
+                    <button class="question-item">5. U vú lành tính và u vú ác tính khác nhau như thế nào?</button>
+                    <button class="question-item">6. Tầm soát ung thư vú là gì và khi nào nên thực hiện?</button>
+                    <button class="question-item">7. Chế độ ăn uống như thế nào giúp duy trì sức khỏe và hỗ trợ giảm nguy cơ ung thư vú?</button>
+                    <button class="question-item">8. Những hoạt động thể chất nào phù hợp để duy trì lối sống lành mạnh?</button>
+                    <button class="question-item">9. Thói quen sinh hoạt nào nên duy trì để chăm sóc sức khỏe tuyến vú?</button>
+                    <button class="question-item">10. Nếu phát hiện có dấu hiệu bất thường ở vú, mình nên làm gì?</button>
+                </div>
+            </div>
+
+            <form class="chatbot-input-area" id="chatForm">
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Nhập câu hỏi của bạn..."
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit">Gửi ➤</button>
+            </form>
+
+            <p class="chatbot-disclaimer">
+                Thông tin chỉ mang tính tham khảo, không thay thế
+                cho việc thăm khám và tư vấn của nhân viên y tế.
+            </p>
+
+        </section>
+
+        <footer class="page-footer">
+            BreastCare · Website demo phục vụ mục đích học tập
+        </footer>
+
+    </main>
+    <script src="/static/script.js"></script>
+</body>
+</html>

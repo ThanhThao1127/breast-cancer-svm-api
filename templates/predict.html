@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dự đoán SVM | BreastCare</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="app-page">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">♡</div>
+            <div>
+                <h2>BreastCare</h2>
+                <p>Chăm sóc từ sự thấu hiểu</p>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU CHÍNH</p>
+
+
+<nav class="side-menu">
+    <a href="/dashboard" class="menu-item">
+        <span>⌂</span> Trang chủ
+    </a>
+
+    <a href="/overview" class="menu-item">
+        <span>♡</span> Tổng quan ung thư vú
+    </a>
+
+    <a href="/predict" class="menu-item active">
+        <span>✿</span> Dự đoán SVM
+    </a>
+
+    <a href="/history" class="menu-item">
+        <span>▤</span> Lịch sử dự đoán
+    </a>
+
+    <a href="/chatbot" class="menu-item">
+        <span>✧</span> Trợ lý AI
+    </a>
+
+    <a href="/account" class="menu-item">
+        <span>☻</span> Tài khoản
+    </a>
+</nav>
+
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span class="note-heart">♡</span>
+                <p>Quan tâm hôm nay,<br>khỏe mạnh ngày mai.</p>
+            </div>
+
+            <a href="/" class="logout-link">↪ Đăng xuất</a>
+        </div>
+    </aside>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="main-content predict-page">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">BreastCare / Dự đoán SVM</p>
+                <h1>Dự đoán ung thư vú</h1>
+            </div>
+
+            <div class="welcome-user">
+                <div class="user-avatar">♡</div>
+                <div>
+                    <strong>Xin chào!</strong>
+                    <p>Cùng khám phá mô hình SVM</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- GIỚI THIỆU -->
+        <section class="predict-intro">
+            <span>♡ TRẢI NGHIỆM MÔ HÌNH HỌC MÁY</span>
+            <h2>Nhập thông số mẫu dữ liệu</h2>
+            <p>
+                Vui lòng nhập đầy đủ 30 chỉ số đặc trưng để hệ thống
+                thực hiện phân loại bằng mô hình SVM.
+            </p>
+        </section>
+
+        <!-- FORM DỰ ĐOÁN -->
+        <form id="predictionForm">
+
+            <!-- NHÓM 1 -->
+            <section class="predict-group">
+                <div class="group-heading">
+                    <div>
+                        <span class="group-number">01</span>
+                        <h2>Mean – Giá trị trung bình</h2>
+                    </div>
+                    <p>10 chỉ số</p>
+                </div>
+
+                <div class="predict-feature-grid">
+    <div class="feature-field">
+        <label>Radius mean – Bán kính trung bình</label>
+        <input type="number" step="any" name="radius_mean" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Texture mean – Độ biến thiên kết cấu trung bình</label>
+        <input type="number" step="any" name="texture_mean" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Perimeter mean – Chu vi trung bình</label>
+        <input type="number" step="any" name="perimeter_mean" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Area mean – Diện tích trung bình</label>
+        <input type="number" step="any" name="area_mean" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Smoothness mean – Độ nhẵn trung bình</label>
+        <input type="number" step="any" name="smoothness_mean" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Compactness mean – Độ đặc trung bình</label>
+        <input type="number" step="any" name="compactness_mean" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Concavity mean – Độ lõm trung bình</label>
+        <input type="number" step="any" name="concavity_mean" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Concave points mean – Số điểm lõm trung bình</label>
+        <input type="number" step="any" name="concave_points_mean" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Symmetry mean – Độ đối xứng trung bình</label>
+        <input type="number" step="any" name="symmetry_mean" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Fractal dimension mean – Chiều đo Fractal trung bình</label>
+        <input type="number" step="any" name="fractal_dimension_mean" required>
+    </div>
+</div>
+            </section>
+
+            <!-- NHÓM 2 -->
+            <section class="predict-group">
+                <div class="group-heading">
+                    <div>
+                        <span class="group-number">02</span>
+                        <h2>SE – Sai số chuẩn</h2>
+                    </div>
+                    <p>10 chỉ số</p>
+                </div>
+
+                <div class="predict-feature-grid">
+    <div class="feature-field">
+        <label>Radius SE – Sai số chuẩn của bán kính</label>
+        <input type="number" step="any" name="radius_se" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Texture SE – Sai số chuẩn của kết cấu</label>
+        <input type="number" step="any" name="texture_se" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Perimeter SE – Sai số chuẩn của chu vi</label>
+        <input type="number" step="any" name="perimeter_se" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Area SE – Sai số chuẩn của diện tích</label>
+        <input type="number" step="any" name="area_se" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Smoothness SE – Sai số chuẩn của độ nhẵn</label>
+        <input type="number" step="any" name="smoothness_se" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Compactness SE – Sai số chuẩn của độ đặc</label>
+        <input type="number" step="any" name="compactness_se" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Concavity SE – Sai số chuẩn của độ lõm</label>
+        <input type="number" step="any" name="concavity_se" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Concave points SE – Sai số chuẩn của số điểm lõm</label>
+        <input type="number" step="any" name="concave_points_se" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Symmetry SE – Sai số chuẩn của độ đối xứng</label>
+        <input type="number" step="any" name="symmetry_se" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Fractal dimension SE – Sai số chuẩn của chiều đo Fractal</label>
+        <input type="number" step="any" name="fractal_dimension_se" required>
+    </div>
+</div>
+            </section>
+
+            <!-- NHÓM 3 -->
+            <section class="predict-group">
+                <div class="group-heading">
+                    <div>
+                        <span class="group-number">03</span>
+                        <h2>Worst – Giá trị lớn nhất</h2>
+                    </div>
+                    <p>10 chỉ số</p>
+                </div>
+
+                <div class="predict-feature-grid">
+    <div class="feature-field">
+        <label>Radius worst – Bán kính lớn nhất</label>
+        <input type="number" step="any" name="radius_worst" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Texture worst – Độ biến thiên kết cấu lớn nhất</label>
+        <input type="number" step="any" name="texture_worst" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Perimeter worst – Chu vi lớn nhất</label>
+        <input type="number" step="any" name="perimeter_worst" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Area worst – Diện tích lớn nhất</label>
+        <input type="number" step="any" name="area_worst" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Smoothness worst – Độ nhẵn lớn nhất</label>
+        <input type="number" step="any" name="smoothness_worst" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Compactness worst – Độ đặc lớn nhất</label>
+        <input type="number" step="any" name="compactness_worst" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Concavity worst – Độ lõm lớn nhất</label>
+        <input type="number" step="any" name="concavity_worst" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Concave points worst – Số điểm lõm lớn nhất</label>
+        <input type="number" step="any" name="concave_points_worst" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Symmetry worst – Độ đối xứng lớn nhất</label>
+        <input type="number" step="any" name="symmetry_worst" required>
+    </div>
+
+    <div class="feature-field">
+        <label>Fractal dimension worst – Chiều đo Fractal lớn nhất</label>
+        <input type="number" step="any" name="fractal_dimension_worst" required>
+    </div>
+</div>
+            </section>
+
+            <div class="predict-actions">
+                <button type="reset" class="reset-button">Xóa dữ liệu</button>
+                <button type="submit" class="predict-button">
+                    ♡ Thực hiện dự đoán
+                </button>
+            </div>
+
+        </form>
+
+        <!-- KẾT QUẢ -->
+        <section class="predict-result" id="predictionResult">
+            <h2>Kết quả dự đoán</h2>
+            <p>Kết quả sẽ hiển thị tại đây sau khi bạn gửi dữ liệu.</p>
+        </section>
+
+        <footer class="page-footer">
+            BreastCare · Website demo phục vụ mục đích học tập
+        </footer>
+
+    </main>
+
+<script>
+const form = document.getElementById("predictionForm");
+const result = document.getElementById("predictionResult");
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    // Lấy đầy đủ 30 giá trị từ form
+    // Lấy đầy đủ 30 giá trị và chuyển tên biến theo metadata của mô hình
+const features = {};
+
+form.querySelectorAll("input[name]").forEach(input => {
+    let featureName = input.name;
+
+    // Chuyển tên nhóm mean
+    if (featureName.endsWith("_mean")) {
+        featureName = "mean " + featureName.replace("_mean", "").replace(/_/g, " ");
+    }
+
+    // Chuyển tên nhóm SE thành error
+    else if (featureName.endsWith("_se")) {
+        featureName = featureName.replace("_se", "").replace(/_/g, " ") + " error";
+    }
+
+    // Chuyển tên nhóm worst
+    else if (featureName.endsWith("_worst")) {
+        featureName = "worst " + featureName.replace("_worst", "").replace(/_/g, " ");
+    }
+
+    features[featureName] = Number(input.value);
+});
+
+    // Hiển thị trạng thái đang xử lý
+    result.innerHTML = `
+        <h2>♡ Kết quả dự đoán</h2>
+        <p>Đang phân tích dữ liệu bằng mô hình SVM...</p>
+    `;
+
+    try {
+        const response = await fetch("/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                features: features
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                typeof data.detail === "string"
+                    ? data.detail
+                    : JSON.stringify(data.detail)
+            );
+        }
+
+        const malignant = (data.probability_malignant * 100).toFixed(2);
+        const benign = (data.probability_benign * 100).toFixed(2);
+
+        const isMalignant = Number(data.predicted_class) === 0;
+
+        result.innerHTML = `
+            <h2>♡ Kết quả dự đoán</h2>
+
+            <div class="result-card ${isMalignant ? 'malignant' : 'benign'}">
+
+                <div class="result-icon">
+                    ${isMalignant ? '!' : '♡'}
+                </div>
+
+                <div class="result-content">
+                    <span class="result-caption">KẾT QUẢ PHÂN LOẠI</span>
+
+                    <h3>
+                        ${isMalignant ? 'Malignant – Ác tính' : 'Benign – Lành tính'}
+                    </h3>
+
+                    <div class="result-probabilities">
+                        <div>
+                            <span>Malignant</span>
+                            <strong>${malignant}%</strong>
+                        </div>
+
+                        <div>
+                            <span>Benign</span>
+                            <strong>${benign}%</strong>
+                        </div>
+                    </div>
+
+                    <p class="result-warning">
+                        ${data.warning}
+                    </p>
+                </div>
+
+            </div>
+        `;
+
+    } catch (error) {
+        result.innerHTML = `
+            <h2>♡ Kết quả dự đoán</h2>
+            <p class="result-error">
+                Không thể thực hiện dự đoán: ${error.message}
+            </p>
+        `;
+    }
+});
+
+// Xóa dữ liệu và đưa kết quả về trạng thái ban đầu
+form.addEventListener("reset", function() {
+    setTimeout(() => {
+        result.innerHTML = `
+            <h2>♡ Kết quả dự đoán</h2>
+            <p>Kết quả sẽ hiển thị tại đây sau khi bạn gửi dữ liệu.</p>
+        `;
+    }, 0);
+});
+</script>
+
+</body>
+</html>

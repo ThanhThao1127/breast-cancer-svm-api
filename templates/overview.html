@@ -1,0 +1,991 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tổng quan ung thư vú | BreastCare</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="app-page">
+
+    <!-- SIDEBAR -->
+
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-icon">♡</div>
+        <div>
+            <h2>BreastCare</h2>
+            <p>Chăm sóc từ sự thấu hiểu</p>
+        </div>
+    </div>
+
+    <p class="menu-label">MENU CHÍNH</p>
+
+    <nav class="side-menu">
+        <a href="/dashboard" class="menu-item">
+            <span>⌂</span> Trang chủ
+        </a>
+
+        <a href="/overview" class="menu-item active">
+            <span>♡</span> Tổng quan ung thư vú
+        </a>
+
+        <a href="/predict" class="menu-item">
+            <span>✿</span> Dự đoán SVM
+        </a>
+
+        <a href="/history" class="menu-item">
+            <span>▤</span> Lịch sử dự đoán
+        </a>
+
+        <a href="/chatbot" class="menu-item">
+            <span>✧</span> Trợ lý AI
+        </a>
+
+        <a href="/account" class="menu-item">
+            <span>☻</span> Tài khoản
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="sidebar-note">
+            <span class="note-heart">♡</span>
+            <p>Quan tâm hôm nay,<br>khỏe mạnh ngày mai.</p>
+        </div>
+
+        <a href="/" class="logout-link">↪ Đăng xuất</a>
+    </div>
+</aside>
+
+
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="main-content">
+
+        <!-- THANH TIÊU ĐỀ -->
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">BreastCare / Tổng quan</p>
+                <h1>Tổng quan ung thư vú</h1>
+            </div>
+
+            <div class="welcome-user">
+                <div class="user-avatar">♡</div>
+                <div>
+                    <strong>BreastCare</strong>
+                    <p>Đồng hành cùng sức khỏe</p>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- BANNER -->
+        <section class="ov-hero">
+            <div class="ov-hero-content">
+                <span class="ov-eyebrow">KIẾN THỨC SỨC KHỎE</span>
+
+                <h1>Hiểu đúng về<br>ung thư vú</h1>
+
+                <p>
+                    Trang bị kiến thức, tìm hiểu số liệu và nâng cao
+                    nhận thức về tầm quan trọng của việc phát hiện sớm.
+                </p>
+
+            </div>
+
+            <div class="ov-hero-decoration">
+                <div class="ov-ribbon">🎗️</div>
+                <span>Breast Cancer Awareness</span>
+                <small>Hiểu biết hôm nay – Chủ động ngày mai</small>
+            </div>
+        </section>
+
+
+        <!-- DANH MỤC NỘI DUNG -->
+        <section class="ov-category-section" id="categories">
+
+            <div class="ov-section-heading">
+                <span class="ov-section-number">♡</span>
+                <div>
+                    <h2>Khám phá các nội dung</h2>
+                    <p>Chọn danh mục bạn muốn tìm hiểu</p>
+                </div>
+            </div>
+
+            <div class="ov-category-grid">
+
+                <!-- DANH MỤC 01 -->
+                <button class="ov-category-card" onclick="showCategory('about')">
+                    <span class="ov-category-icon">♡</span>
+                    <span class="ov-category-number">01</span>
+                    <h3>Ung thư vú là gì?</h3>
+                    <p>Khái niệm và những kiến thức cơ bản về ung thư vú.</p>
+                    <span class="ov-category-link">Tìm hiểu thêm →</span>
+                </button>
+
+                <!-- DANH MỤC 02 -->
+                <button class="ov-category-card" onclick="showCategory('statistics')">
+                    <span class="ov-category-icon">▥</span>
+                    <span class="ov-category-number">02</span>
+                    <h3>Số liệu thống kê</h3>
+                    <p>Tình hình ung thư vú trên thế giới và tại Việt Nam.</p>
+                    <span class="ov-category-link">Tìm hiểu thêm →</span>
+                </button>
+                <!-- DANH MỤC 03 -->
+<button class="ov-category-card" onclick="showCategory('distribution')">
+    <span class="ov-category-icon">🌍</span>
+    <span class="ov-category-number">03</span>
+    <h3>Phân bố trên thế giới</h3>
+    <p>Bản đồ và xếp hạng các quốc gia theo số ca mắc mới.</p>
+    <span class="ov-category-link">Tìm hiểu thêm →</span>
+</button>
+
+                <!-- DANH MỤC 04 -->
+                <button class="ov-category-card" onclick="showCategory('signs')">
+                    <span class="ov-category-icon">♡</span>
+                    <span class="ov-category-number">04</span>
+                    <h3>Dấu hiệu nhận biết</h3>
+                    <p>Những thay đổi bất thường cần chú ý.</p>
+                    <span class="ov-category-link">Tìm hiểu thêm →</span>
+                </button>
+
+                <!-- DANH MỤC 05 -->
+                <button class="ov-category-card" onclick="showCategory('risk')">
+                    <span class="ov-category-icon">✿</span>
+                    <span class="ov-category-number">05</span>
+                    <h3>Các yếu tố nguy cơ</h3>
+                    <p>Những yếu tố có thể làm tăng nguy cơ mắc bệnh.</p>
+                    <span class="ov-category-link">Tìm hiểu thêm →</span>
+                </button>
+
+                <!-- DANH MỤC 06 -->
+                <button class="ov-category-card" onclick="showCategory('early')">
+                    <span class="ov-category-icon">✚</span>
+                    <span class="ov-category-number">06</span>
+                    <h3>Tầm quan trọng của việc phát hiện sớm</h3>
+                    <p>Tầm quan trọng của việc phát hiện bệnh sớm.</p>
+                    <span class="ov-category-link">Tìm hiểu thêm →</span>
+                </button>
+                <!-- DANH MỤC 07 -->
+<button class="ov-category-card" onclick="showCategory('prevention')">
+    <span class="ov-category-icon">🌷</span>
+    <span class="ov-category-number">07</span>
+    <h3>Phòng ngừa ung thư vú</h3>
+    <p>Những cách chủ động chăm sóc sức khỏe và giảm nguy cơ mắc bệnh.</p>
+    <span class="ov-category-link">Tìm hiểu thêm →</span>
+</button>
+
+                <!-- DANH MỤC 08 -->
+                <button class="ov-category-card" onclick="showCategory('references')">
+                    <span class="ov-category-icon">▤</span>
+                    <span class="ov-category-number">08</span>
+                    <h3>Nguồn tham khảo</h3>
+                    <p>Các tài liệu và nguồn thông tin khoa học.</p>
+                    <span class="ov-category-link">Tìm hiểu thêm →</span>
+                </button>
+
+            </div>
+        </section>
+
+
+
+<!-- 01. UNG THƯ VÚ LÀ GÌ -->
+<section class="ov-section category-content" id="about" hidden>
+
+    <button class="ov-back-button" onclick="backToCategories()">
+        ← Quay lại danh mục
+    </button>
+
+    <div class="ov-section-heading">
+        <span class="ov-section-number">01</span>
+        <div>
+            <h2>Ung thư vú là gì?</h2>
+            <p>Những kiến thức cơ bản cần biết</p>
+        </div>
+    </div>
+
+    <!-- Giới thiệu chung -->
+    <div class="ov-about-card">
+        <div class="ov-about-icon">♡</div>
+        <div>
+            <p>
+                Ung thư vú là bệnh lý xảy ra khi các tế bào trong mô
+                vú phát triển bất thường và tăng sinh mất kiểm soát.
+                Những tế bào này có thể xâm lấn các mô xung quanh
+                hoặc lan sang những cơ quan khác trong cơ thể.
+            </p>
+
+            <p>
+                Bệnh có thể xuất hiện ở cả nữ giới và nam giới,
+                tuy nhiên phổ biến hơn nhiều ở nữ giới.
+            </p>
+        </div>
+    </div>
+
+    <!-- Một số thông tin cơ bản -->
+    <div class="ov-about-details">
+
+        <div class="ov-about-detail-card">
+            <span class="ov-about-detail-icon">🔬</span>
+            <h3>Nguồn gốc hình thành</h3>
+            <p>
+                Bệnh thường bắt đầu từ các tế bào trong ống dẫn sữa
+                hoặc tiểu thùy của tuyến vú.
+            </p>
+        </div>
+
+        <div class="ov-about-detail-card">
+            <span class="ov-about-detail-icon">♀</span>
+            <h3>Đối tượng mắc bệnh</h3>
+            <p>
+                Ung thư vú chủ yếu gặp ở nữ giới, nhưng nam giới
+                cũng có thể mắc bệnh.
+            </p>
+        </div>
+
+        <div class="ov-about-detail-card">
+            <span class="ov-about-detail-icon">♡</span>
+            <h3>Khả năng phát triển</h3>
+            <p>
+                Tế bào ung thư có thể phát triển tại mô vú,
+                xâm lấn mô lân cận và di căn đến cơ quan khác.
+            </p>
+        </div>
+
+        <div class="ov-about-detail-card">
+            <span class="ov-about-detail-icon">✚</span>
+            <h3>Điều trị bệnh</h3>
+            <p>
+                Phương pháp điều trị phụ thuộc vào loại ung thư,
+                giai đoạn bệnh và tình trạng của người bệnh.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Lưu ý -->
+    <div class="ov-info-note">
+        <span>ⓘ</span>
+        <p>
+            Ung thư vú có nhiều dạng khác nhau và có thể xuất hiện
+            ở nhiều độ tuổi. Khi nhận thấy những thay đổi bất thường
+            ở vùng vú, nên đến cơ sở y tế để được kiểm tra.
+        </p>
+    </div>
+
+</section>
+
+
+        <!-- 02. THỐNG KÊ -->
+        <section class="ov-section category-content" id="statistics" hidden>
+
+            <button class="ov-back-button" onclick="backToCategories()">
+                ← Quay lại danh mục
+            </button>
+
+            <div class="ov-section-heading">
+                <span class="ov-section-number">02</span>
+                <div>
+                    <h2>Tình hình ung thư vú năm 2024</h2>
+                    <p>Số liệu ước tính từ GLOBOCAN 2024</p>
+                </div>
+            </div>
+
+            <!-- THẾ GIỚI -->
+            <div class="ov-stat-group">
+                <div class="ov-stat-title">
+                    <span class="ov-stat-icon">🌍</span>
+                    <div>
+                        <h3>Trên thế giới</h3>
+                        <p>Tình hình ung thư vú toàn cầu</p>
+                    </div>
+                </div>
+
+                <div class="ov-stat-grid">
+                    <div class="ov-stat-card">
+                        <span class="ov-stat-label">SỐ CA MẮC MỚI</span>
+                        <strong>2.434.087</strong>
+                        <span class="ov-stat-unit">ca trong năm 2024</span>
+                    </div>
+
+                    <div class="ov-stat-card">
+                        <span class="ov-stat-label">SỐ CA TỬ VONG</span>
+                        <strong>693.660</strong>
+                        <span class="ov-stat-unit">ca trong năm 2024</span>
+                    </div>
+                </div>
+
+                <p class="ov-source">
+                    Nguồn: International Agency for Research on Cancer (IARC),
+                    Global Cancer Observatory – GLOBOCAN 2024.
+                </p>
+            </div>
+
+            <!-- VIỆT NAM -->
+            <div class="ov-stat-group">
+                <div class="ov-stat-title">
+                    <span class="ov-stat-icon">🇻🇳</span>
+                    <div>
+                        <h3>Tại Việt Nam</h3>
+                        <p>Tình hình ung thư vú trong nước</p>
+                    </div>
+                </div>
+
+                <div class="ov-stat-grid">
+                    <div class="ov-stat-card">
+                        <span class="ov-stat-label">SỐ CA MẮC MỚI</span>
+                        <strong>25.711</strong>
+                        <span class="ov-stat-unit">ca trong năm 2024</span>
+                    </div>
+
+                    <div class="ov-stat-card">
+                        <span class="ov-stat-label">SỐ CA TỬ VONG</span>
+                        <strong>10.609</strong>
+                        <span class="ov-stat-unit">ca trong năm 2024</span>
+                    </div>
+                </div>
+
+                <div class="ov-highlight">
+                    <strong>28,1%</strong>
+                    <p>
+                        Tỷ lệ ung thư vú trong tổng số ca ung thư mới
+                        ở nữ giới tại Việt Nam năm 2024.
+                    </p>
+                </div>
+
+                <p class="ov-source">
+                    Nguồn: IARC – Global Cancer Observatory,
+                    Viet Nam Fact Sheet, GLOBOCAN 2024, trang 2.
+                </p>
+            </div>
+
+            <div class="ov-data-note">
+                <strong>Lưu ý về số liệu:</strong>
+                Các con số trên là số liệu ước tính dịch tễ học của GLOBOCAN
+                cho năm 2024, không phải số liệu thống kê trực tiếp từng bệnh nhân.
+            </div>
+
+        </section>
+
+
+<!-- 03. PHÂN BỐ UNG THƯ VÚ TRÊN THẾ GIỚI -->
+<section class="ov-section category-content" id="distribution" hidden>
+
+    <button class="ov-back-button" onclick="backToCategories()">
+        ← Quay lại danh mục
+    </button>
+
+    <div class="ov-section-heading">
+        <span class="ov-section-number">03</span>
+        <div>
+            <h2>Phân bố ung thư vú trên thế giới</h2>
+            <p>Top 10 quốc gia có số ca mắc mới năm 2024</p>
+        </div>
+    </div>
+
+    <div class="ov-distribution-card">
+
+
+<div class="ov-distribution-heading">
+    <div class="ov-distribution-title">
+        <span class="ov-data-badge">GLOBOCAN 2024</span>
+
+        <h3>🌍 Bảng xếp hạng ung thư vú toàn cầu</h3>
+
+        <p>Thống kê số ca mắc mới ở nữ giới theo từng quốc gia</p>
+    </div>
+
+    <div class="ov-distribution-highlight">
+        <span>TOP</span>
+        <strong>10</strong>
+        <small>QUỐC GIA</small>
+    </div>
+</div>
+
+
+        <!-- BẢNG XẾP HẠNG -->
+        <div class="ov-ranking-grid" id="countryRanking">
+
+            <p class="ov-country-empty">
+                Dữ liệu Top 10 sẽ được cập nhật sau khi
+                đối chiếu với nguồn IARC.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- NHẬN XÉT -->
+    <div class="ov-info-note">
+        <span>ⓘ</span>
+        <p>
+            Số ca mắc mới tuyệt đối chịu ảnh hưởng bởi quy mô dân số.
+            Vì vậy, quốc gia có nhiều ca mắc mới không nhất thiết là
+            quốc gia có tỷ lệ mắc chuẩn hóa theo tuổi cao nhất.
+        </p>
+    </div>
+
+    <!-- NGUỒN DỮ LIỆU -->
+    <div class="ov-source">
+        <strong>Nguồn dữ liệu:</strong>
+        International Agency for Research on Cancer (IARC).
+        <em>Global Cancer Observatory – GLOBOCAN 2024.</em>
+
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13343830/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Truy cập cơ sở dữ liệu GLOBOCAN →
+        </a>
+
+        <p>
+            Số liệu là ước tính số ca mắc mới ung thư vú ở nữ giới
+            trong năm 2024, được tổng hợp theo từng quốc gia.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- 04. DẤU HIỆU NHẬN BIẾT -->
+<section class="ov-section category-content" id="signs" hidden>
+
+    <button class="ov-back-button" onclick="backToCategories()">
+        ← Quay lại danh mục
+    </button>
+
+    <div class="ov-section-heading">
+        <span class="ov-section-number">03</span>
+        <div>
+            <h2>Một số dấu hiệu cần chú ý</h2>
+            <p>Chủ động nhận biết những thay đổi bất thường</p>
+        </div>
+    </div>
+
+    <div class="ov-content-grid">
+
+        <div class="ov-content-card">
+            <span class="ov-card-icon">♡</span>
+            <h3>Khối u bất thường</h3>
+            <p>
+                Xuất hiện khối u hoặc vùng dày lên ở vú,
+                đôi khi có thể cảm nhận được khi chạm vào.
+            </p>
+        </div>
+
+        <div class="ov-content-card">
+            <span class="ov-card-icon">⌁</span>
+            <h3>Thay đổi hình dạng</h3>
+            <p>
+                Kích thước, hình dạng hoặc sự cân đối
+                giữa hai bên vú có thay đổi bất thường.
+            </p>
+        </div>
+
+        <div class="ov-content-card">
+            <span class="ov-card-icon">✿</span>
+            <h3>Thay đổi da vùng vú</h3>
+            <p>
+                Da vùng vú bị lõm, dày lên, sần sùi
+                hoặc có biểu hiện giống vỏ cam.
+            </p>
+        </div>
+
+        <div class="ov-content-card">
+            <span class="ov-card-icon">♡</span>
+            <h3>Thay đổi núm vú</h3>
+            <p>
+                Núm vú mới bị tụt vào trong hoặc xuất hiện
+                dịch tiết bất thường, đặc biệt là dịch có máu.
+            </p>
+        </div>
+
+        <div class="ov-content-card">
+            <span class="ov-card-icon">✚</span>
+            <h3>Hạch vùng nách</h3>
+            <p>
+                Xuất hiện khối sưng hoặc hạch bất thường
+                ở vùng nách.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="ov-info-note">
+        <span>ⓘ</span>
+        <p>
+            Những dấu hiệu trên không đồng nghĩa chắc chắn là ung thư vú.
+            Một số thay đổi có thể do nguyên nhân lành tính. Khi nhận thấy
+            dấu hiệu mới hoặc kéo dài, bạn nên đến cơ sở y tế để được kiểm tra.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- 05. YẾU TỐ NGUY CƠ -->
+<section class="ov-section category-content" id="risk" hidden>
+
+    <button class="ov-back-button" onclick="backToCategories()">
+        ← Quay lại danh mục
+    </button>
+
+    <div class="ov-section-heading">
+        <span class="ov-section-number">04</span>
+        <div>
+            <h2>Các yếu tố nguy cơ</h2>
+            <p>Những yếu tố có thể làm tăng nguy cơ mắc bệnh</p>
+        </div>
+    </div>
+
+    <div class="ov-risk-list">
+
+        <div>
+            <span>01</span>
+            <div>
+                <strong>Tuổi tác</strong>
+                <p>Nguy cơ mắc ung thư vú thường tăng theo tuổi, đặc biệt ở phụ nữ lớn tuổi.</p>
+            </div>
+        </div>
+
+        <div>
+            <span>02</span>
+            <div>
+                <strong>Tiền sử gia đình</strong>
+                <p>Có mẹ, chị em gái hoặc người thân gần mắc ung thư vú có thể làm tăng nguy cơ.</p>
+            </div>
+        </div>
+
+        <div>
+            <span>03</span>
+            <div>
+                <strong>Đột biến gen di truyền</strong>
+                <p>Một số đột biến gen như BRCA1 và BRCA2 có liên quan đến nguy cơ mắc bệnh cao hơn.</p>
+            </div>
+        </div>
+
+        <div>
+            <span>04</span>
+            <div>
+                <strong>Yếu tố nội tiết và sinh sản</strong>
+                <p>Một số đặc điểm liên quan đến nội tiết và tiền sử sinh sản có thể ảnh hưởng đến nguy cơ.</p>
+            </div>
+        </div>
+
+        <div>
+            <span>05</span>
+            <div>
+                <strong>Lối sống và môi trường</strong>
+                <p>Uống rượu bia, ít vận động và thừa cân sau mãn kinh có thể làm tăng nguy cơ mắc bệnh.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="ov-info-note">
+        <span>ⓘ</span>
+        <p>
+            Có yếu tố nguy cơ không có nghĩa chắc chắn sẽ mắc bệnh.
+            Ngược lại, người không có yếu tố nguy cơ rõ ràng vẫn có thể
+            mắc ung thư vú.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- 06. TẦM QUAN TRỌNG CỦA VIỆC PHÁT HIỆN SỚM -->
+<section class="ov-section category-content" id="early" hidden>
+
+    <button class="ov-back-button" onclick="backToCategories()">
+        ← Quay lại danh mục
+    </button>
+
+    <div class="ov-section-heading">
+        <span class="ov-section-number">05</span>
+        <div>
+            <h2>Tầm quan trọng của việc phát hiện sớm</h2>
+            <p>Chủ động chăm sóc sức khỏe ngay hôm nay</p>
+        </div>
+    </div>
+
+    <div class="ov-early-card">
+        <div class="ov-early-symbol">♡</div>
+        <div>
+            <h3>Phát hiện sớm giúp tăng cơ hội điều trị hiệu quả</h3>
+            <p>
+                Phát hiện ung thư vú ở giai đoạn sớm giúp người bệnh
+                có nhiều cơ hội tiếp cận các phương pháp điều trị
+                phù hợp và cải thiện kết quả điều trị.
+            </p>
+        </div>
+    </div>
+
+    <div class="ov-content-grid ov-early-grid">
+
+        <div class="ov-content-card">
+            <span class="ov-card-icon">♡</span>
+            <h3>Quan tâm cơ thể</h3>
+            <p>
+                Chủ động chú ý những thay đổi mới về hình dạng,
+                da, núm vú hoặc sự xuất hiện của khối bất thường.
+            </p>
+        </div>
+
+        <div class="ov-content-card">
+            <span class="ov-card-icon">✚</span>
+            <h3>Thăm khám y tế</h3>
+            <p>
+                Đến cơ sở y tế để được kiểm tra và đánh giá
+                khi phát hiện những thay đổi bất thường ở vú.
+            </p>
+        </div>
+
+        <div class="ov-content-card">
+            <span class="ov-card-icon">✓</span>
+            <h3>Tầm soát phù hợp</h3>
+            <p>
+                Chụp nhũ ảnh (mammography) là phương pháp
+                tầm soát quan trọng. Việc tầm soát cần phù hợp
+                với độ tuổi và mức độ nguy cơ.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="ov-info-note">
+        <span>ⓘ</span>
+        <p>
+            Tự quan sát và nhận biết những thay đổi ở vú không thay thế
+            việc thăm khám hoặc tầm soát theo hướng dẫn y tế.
+            Khi có dấu hiệu bất thường, không nên chờ đến lần
+            tầm soát tiếp theo mới đi kiểm tra.
+        </p>
+    </div>
+
+</section>
+
+
+
+<!-- 07. PHÒNG NGỪA UNG THƯ VÚ -->
+<section class="ov-section category-content" id="prevention" hidden>
+
+    <button class="ov-back-button" onclick="backToCategories()">
+        ← Quay lại danh mục
+    </button>
+
+    <div class="ov-section-heading">
+        <span class="ov-section-number">07</span>
+        <div>
+            <h2>Phòng ngừa ung thư vú</h2>
+            <p>Chủ động chăm sóc sức khỏe và nâng cao nhận thức</p>
+        </div>
+    </div>
+
+    <!-- Giới thiệu -->
+    <div class="ov-about-card">
+        <div class="ov-about-icon">♡</div>
+        <div>
+            <p>
+                Không có biện pháp nào đảm bảo phòng ngừa hoàn toàn
+                ung thư vú. Tuy nhiên, duy trì lối sống lành mạnh,
+                hạn chế các yếu tố nguy cơ có thể thay đổi và chủ động
+                chăm sóc sức khỏe có thể góp phần giảm nguy cơ mắc bệnh.
+            </p>
+        </div>
+    </div>
+
+    <!-- Các biện pháp phòng ngừa -->
+    <div class="ov-content-grid">
+
+        <div class="ov-content-card">
+            <span class="ov-card-icon">🥗</span>
+            <h3>Chế độ ăn uống cân bằng</h3>
+            <p>
+                Ăn đa dạng thực phẩm, tăng cường rau xanh,
+                trái cây và duy trì chế độ dinh dưỡng hợp lý.
+            </p>
+        </div>
+
+        <div class="ov-content-card">
+            <span class="ov-card-icon">🚶</span>
+            <h3>Duy trì vận động</h3>
+            <p>
+                Thường xuyên hoạt động thể chất như đi bộ,
+                đạp xe hoặc tập luyện phù hợp với sức khỏe.
+            </p>
+        </div>
+
+        <div class="ov-content-card">
+            <span class="ov-card-icon">🌿</span>
+            <h3>Hạn chế yếu tố nguy cơ</h3>
+            <p>
+                Tránh rượu bia và thuốc lá, duy trì cân nặng
+                phù hợp để góp phần bảo vệ sức khỏe lâu dài.
+            </p>
+        </div>
+
+        <div class="ov-content-card">
+            <span class="ov-card-icon">✚</span>
+            <h3>Chủ động chăm sóc sức khỏe</h3>
+            <p>
+                Tìm hiểu nguy cơ cá nhân, chú ý những thay đổi
+                bất thường và trao đổi với nhân viên y tế.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Lưu ý -->
+    <div class="ov-info-note">
+        <span>ⓘ</span>
+        <p>
+            Các biện pháp trên chỉ góp phần giảm nguy cơ,
+            không đảm bảo ngăn ngừa hoàn toàn ung thư vú.
+            Việc thăm khám và tầm soát cần phù hợp với
+            độ tuổi và mức độ nguy cơ của mỗi người.
+        </p>
+    </div>
+
+</section>
+
+        <!-- 08. NGUỒN THAM KHẢO -->
+        <section class="ov-section category-content" id="references" hidden>
+
+            <button class="ov-back-button" onclick="backToCategories()">
+                ← Quay lại danh mục
+            </button>
+
+            <div class="ov-section-heading">
+                <span class="ov-section-number">06</span>
+                <div>
+                    <h2>Nguồn tài liệu tham khảo</h2>
+                    <p>Tài liệu được sử dụng trong nội dung trang</p>
+                </div>
+            </div>
+
+            <div class="ov-reference-card">
+                <div class="ov-reference-icon">📄</div>
+                <div>
+                    <h3>GLOBOCAN 2024 – Viet Nam Fact Sheet</h3>
+                    <p>
+                        International Agency for Research on Cancer (IARC).
+                        Tài liệu thống kê ung thư tại Việt Nam.
+                    </p>
+                    <a
+                        href="https://gco.iarc.who.int/media/globocan/factsheets/populations/704-viet-nam-fact-sheet.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Xem tài liệu PDF →
+                    </a>
+                </div>
+            </div>
+
+            <div class="ov-reference-card">
+                <div class="ov-reference-icon">🌐</div>
+                <div>
+                    <h3>Global Cancer Statistics 2024 – GLOBOCAN</h3>
+                    <p>
+                        Bài báo khoa học tổng hợp số liệu ung thư trên toàn thế giới
+                        năm 2024, bao gồm số ca mắc mới và tử vong do ung thư vú.
+                    </p>
+                    <a
+                        href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13343830/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Đọc bài báo khoa học →
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="ov-footer">
+            <p>♡ BreastCare – Đồng hành cùng sức khỏe</p>
+            <span>
+                Website phục vụ mục đích học tập và cung cấp kiến thức tham khảo.
+            </span>
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT ĐIỀU KHIỂN DANH MỤC -->
+
+<script>
+    // DỮ LIỆU TOP 10 QUỐC GIA
+    const breastCancerCountries = [
+        { name: "Trung Quốc", cases: 375808 },
+        { name: "Hoa Kỳ", cases: 289475 },
+        { name: "Ấn Độ", cases: 237231 },
+        { name: "Nhật Bản", cases: 94402 },
+        { name: "Indonesia", cases: 93236 },
+        { name: "Brazil", cases: 90307 },
+        { name: "Liên bang Nga", cases: 75047 },
+        { name: "Đức", cases: 71600 },
+        { name: "Pháp (chính quốc)", cases: 62713 },
+        { name: "Vương quốc Anh", cases: 58748 }
+    ];
+
+    // HIỂN THỊ NỘI DUNG CỦA DANH MỤC ĐƯỢC CHỌN
+    function showCategory(categoryId) {
+        const categories = document.getElementById("categories");
+
+        if (categories) {
+            categories.hidden = true;
+        }
+
+        document.querySelectorAll(".category-content").forEach(section => {
+            section.hidden = true;
+        });
+
+        const selectedSection = document.getElementById(categoryId);
+
+        if (!selectedSection) return;
+
+        selectedSection.hidden = false;
+
+        // Hiển thị bảng xếp hạng khi mở mục phân bố
+        if (categoryId === "distribution") {
+            renderCountryRanking();
+        }
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    // QUAY LẠI DANH SÁCH DANH MỤC
+    function backToCategories() {
+        document.querySelectorAll(".category-content").forEach(section => {
+            section.hidden = true;
+        });
+
+        const categories = document.getElementById("categories");
+
+        if (categories) {
+            categories.hidden = false;
+
+            categories.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    }
+
+    // HIỂN THỊ BẢNG XẾP HẠNG TOP 10
+    function renderCountryRanking() {
+        const ranking = document.getElementById("countryRanking");
+
+        if (!ranking) return;
+
+        const maxCases = Math.max(
+            ...breastCancerCountries.map(country => country.cases)
+        );
+
+        // TẠO BỤC XẾP HẠNG TOP 3
+        const podiumHTML = breastCancerCountries
+            .slice(0, 3)
+            .map((country, index) => {
+
+                const icons = ["👑", "🥈", "🥉"];
+                const classes = ["first", "second", "third"];
+
+                return `
+                    <div class="ov-podium-card ${classes[index]}">
+
+                        <div class="ov-podium-icon">
+                            ${icons[index]}
+                        </div>
+
+                        <div class="ov-podium-rank">
+                            TOP ${index + 1}
+                        </div>
+
+                        <h4>${country.name}</h4>
+
+                        <div class="ov-podium-cases">
+                            ${country.cases.toLocaleString("vi-VN")}
+                        </div>
+
+                        <p>Ca mắc mới ước tính</p>
+
+                    </div>
+                `;
+            });
+
+        // SẮP XẾP TOP 1 Ở GIỮA
+        const orderedPodium = [
+            podiumHTML[1],
+            podiumHTML[0],
+            podiumHTML[2]
+        ].join("");
+
+        // TẠO DANH SÁCH TOP 4 ĐẾN TOP 10
+        const listHTML = breastCancerCountries
+            .slice(3)
+            .map((country, index) => {
+
+                const rank = index + 4;
+                const percentage = (country.cases / maxCases) * 100;
+
+                return `
+                    <div class="ov-ranking-row">
+
+                        <div class="ov-ranking-position">
+                            ${String(rank).padStart(2, "0")}
+                        </div>
+
+                        <div class="ov-ranking-country">
+
+                            <h4>${country.name}</h4>
+
+                            <div class="ov-ranking-progress">
+                                <span style="width: ${percentage}%"></span>
+                            </div>
+
+                        </div>
+
+                        <div class="ov-ranking-cases">
+                            ${country.cases.toLocaleString("vi-VN")}
+                        </div>
+
+                    </div>
+                `;
+            })
+            .join("");
+
+        // GHÉP BỤC TOP 3 VÀ DANH SÁCH TOP 4-10
+        ranking.innerHTML = `
+            <div class="ov-podium-grid">
+                ${orderedPodium}
+            </div>
+
+            <div class="ov-ranking-bottom">
+
+                <div class="ov-ranking-title">
+
+                    <div>
+                        <h3>Các quốc gia tiếp theo</h3>
+                        <p>Xếp hạng các vị trí tiếp theo</p>
+                    </div>
+
+                    <span>TOP 10</span>
+
+                </div>
+
+                <div class="ov-ranking-list">
+                    ${listHTML}
+                </div>
+
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>

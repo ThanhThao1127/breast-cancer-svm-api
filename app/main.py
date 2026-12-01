@@ -5,7 +5,10 @@ import numpy as np
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
-
+from fastapi import Request
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 
 # ============================================================
 # 1. Xác định đường dẫn đến thư mục gốc của dự án
@@ -38,6 +41,16 @@ app = FastAPI(
     description="Educational demonstration only"
 )
 
+# Cấu hình thư mục giao diện
+app.mount(
+    "/static",
+    StaticFiles(directory=BASE_DIR / "static"),
+    name="static"
+)
+
+templates = Jinja2Templates(
+    directory=BASE_DIR / "templates"
+)
 
 # ============================================================
 # 4. Mô hình dữ liệu đầu vào
@@ -108,6 +121,13 @@ def build_vector(payload: PredictionRequest) -> np.ndarray:
             detail="Features must be finite numbers"
         )
 
+    # Kiểm tra giá trị âm
+    if (values < 0).any():
+        raise HTTPException(
+            status_code=422,
+            detail="Các giá trị đặc trưng không được là số âm."
+        )
+
     # Kiểm tra giá trị quá lớn, bất thường
     if np.abs(values).max() > 10000:
         raise HTTPException(
@@ -122,15 +142,71 @@ def build_vector(payload: PredictionRequest) -> np.ndarray:
 # 7. GET /
 # ============================================================
 
-@app.get("/")
-def root():
-    return {
-        "service": "Breast Cancer SVM API",
-        "docs": "/docs",
-        "warning": metadata["warning"]
-    }
+@app.get("/", response_class=HTMLResponse)
+def root(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="login.html",
+        context={}
+    )
+@app.get("/register", response_class=HTMLResponse)
+def register_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="register.html",
+        context={}
+    )
+@app.get("/dashboard", response_class=HTMLResponse)
+def dashboard(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="dashboard.html",
+        context={}
+    )
+@app.get("/forgot-password", response_class=HTMLResponse)
+def forgot_password(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="forgot_password.html",
+        context={}
+    )
+@app.get("/overview", response_class=HTMLResponse)
+def overview(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="overview.html",
+        context={}
+    )
 
+@app.get("/predict", response_class=HTMLResponse)
+def predict_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="predict.html",
+        context={}
+    )
 
+@app.get("/history", response_class=HTMLResponse)
+def history_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="history.html",
+        context={}
+    )
+@app.get("/account", response_class=HTMLResponse)
+def account_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="account.html",
+        context={}
+    )
+@app.get("/chatbot", response_class=HTMLResponse)
+def chatbot_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="chatbot.html",
+        context={}
+    )
 # ============================================================
 # 8. GET /health
 # ============================================================
@@ -165,6 +241,7 @@ def predict(payload: PredictionRequest):
 
     # Kiểm tra dữ liệu và tạo vector
     x = build_vector(payload)
+
 
     # Dự đoán lớp
     predicted_class = int(
