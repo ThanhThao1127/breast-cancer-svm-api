@@ -215,8 +215,9 @@ def overview(request: Request):
 @app.get("/predict", response_class=HTMLResponse)
 def predict_page(request: Request):
     return templates.TemplateResponse(
-        "predict.html",
-        {"request": request}
+        request=request,
+        name="predict.html",
+        context={}
     )
 @app.post("/predict", response_model=PredictionResponse)
 def predict(payload: PredictionRequest):
@@ -326,9 +327,9 @@ def history(request: Request):
     )
 
     return templates.TemplateResponse(
-        "history.html",
-        {
-            "request": request,
+        request=request,
+        name="history.html",
+        context={
             "history_records": history_records,
             "total_predictions": total_predictions,
             "benign_count": benign_count,
@@ -369,49 +370,3 @@ def health():
 @app.get("/metadata")
 def get_metadata():
     return metadata
-
-
-# ============================================================
-# 10. POST /predict
-# ============================================================
-
-@app.post(
-    "/predict",
-    response_model=PredictionResponse
-)
-def predict(payload: PredictionRequest):
-
-    # Kiểm tra dữ liệu và tạo vector
-    x = build_vector(payload)
-
-
-    # Dự đoán lớp
-    predicted_class = int(
-        model.predict(x)[0]
-    )
-
-    # Lấy xác suất của hai lớp
-    probabilities = model.predict_proba(x)[0]
-
-    # Lấy danh sách class của SVM
-    classes = list(
-        model.named_steps["svc"].classes_
-    )
-
-    # Ghép class với xác suất tương ứng
-    p = {
-        int(c): float(v)
-        for c, v in zip(classes, probabilities)
-    }
-
-    # Trả kết quả
-    return PredictionResponse(
-        predicted_class=predicted_class,
-        predicted_label=metadata["class_mapping"][
-            str(predicted_class)
-        ],
-        probability_malignant=p[0],
-        probability_benign=p[1],
-        model_version=metadata["model_version"],
-        warning=metadata["warning"]
-    )
