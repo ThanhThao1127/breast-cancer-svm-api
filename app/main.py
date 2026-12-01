@@ -212,7 +212,12 @@ def overview(request: Request):
         name="overview.html",
         context={}
     )
-
+@app.get("/predict", response_class=HTMLResponse)
+def predict_page(request: Request):
+    return templates.TemplateResponse(
+        "predict.html",
+        {"request": request}
+    )
 @app.post("/predict", response_model=PredictionResponse)
 def predict(payload: PredictionRequest):
     x = build_vector(payload)
