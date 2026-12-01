@@ -12,7 +12,7 @@ from fastapi import Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-
+from zoneinfo import ZoneInfo
 
 # 1. Xác định đường dẫn đến thư mục gốc của dự án
 
@@ -308,7 +308,9 @@ def history(request: Request):
     for row in rows:
         history_records.append({
             "prediction_code": row[0],
-            "created_at": row[1],
+            "created_at": row[1].astimezone(
+                ZoneInfo("Asia/Ho_Chi_Minh")
+            ),
             "predicted_class": row[2],
             "predicted_label": row[3],
             "probability_malignant": row[4],
