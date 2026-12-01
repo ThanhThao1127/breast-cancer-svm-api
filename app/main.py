@@ -5,6 +5,11 @@ import numpy as np
 import os
 import uuid
 import psycopg2
+import hashlib
+import hmac
+import secrets
+from fastapi import FastAPI, HTTPException, Request
+from starlette.middleware.sessions import SessionMiddleware
 from psycopg2.extras import Json
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
@@ -22,27 +27,38 @@ MODEL_PATH = BASE_DIR / "artifacts/breast_cancer_svm.joblib"
 META_PATH = BASE_DIR / "artifacts/metadata.json"
 
 
-# ============================================================
-# 2. Nạp mô hình và metadata
-# ============================================================
 
+# 2. Nạp mô hình và metadata
 model = joblib.load(MODEL_PATH)
 
 metadata = json.loads(
     META_PATH.read_text(encoding="utf-8")
 )
 
-
-# ============================================================
 # 3. Khởi tạo FastAPI
-# ============================================================
 
 app = FastAPI(
     title="Breast Cancer SVM API",
     version=metadata["model_version"],
     description="Educational demonstration only"
 )
+# Cấu hình phiên đăng nhập
+SESSION_SECRET = os.getenv(
+    "SESSION_SECRET",
+    "development-secret-key-change-before-deploy"
+)
 
+COOKIE_SECURE = os.getenv(
+    "COOKIE_SECURE", "false"
+).lower() == "true"
+
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=SESSION_SECRET,
+    same_site="lax",
+    https_only=COOKIE_SECURE,
+    max_age=60 * 60 * 24
+)
 # Cấu hình thư mục giao diện
 app.mount(
     "/static",
@@ -67,6 +83,8 @@ def init_db():
 
     try:
         with conn.cursor() as cur:
+
+            # Tạo bảng lịch sử dự đoán
             cur.execute("""
                 CREATE TABLE IF NOT EXISTS prediction_history (
                     id BIGSERIAL PRIMARY KEY,
@@ -81,15 +99,192 @@ def init_db():
                 )
             """)
 
+            # Tạo bảng tài khoản
+            cur.execute("""
+                CREATE TABLE IF NOT EXISTS users (
+                    id BIGSERIAL PRIMARY KEY,
+                    username VARCHAR(50) NOT NULL,
+                    password_hash TEXT NOT NULL,
+                    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+
+            # Không cho phép trùng tên đăng nhập
+            cur.execute("""
+                CREATE UNIQUE INDEX IF NOT EXISTS
+                idx_users_username_lower
+                ON users (LOWER(username))
+            """)
+
         conn.commit()
+
     finally:
         conn.close()
 @app.on_event("startup")
 def startup_event():
     init_db()
-# ============================================================
+
+
+# ĐĂNG KÝ VÀ ĐĂNG NHẬP
+
+class AuthRequest(BaseModel):
+    username: str = Field(min_length=3, max_length=50)
+    password: str = Field(min_length=6, max_length=128)
+
+
+# Băm mật khẩu bằng PBKDF2
+def hash_password(password: str) -> str:
+    salt = secrets.token_hex(16)
+
+    password_hash = hashlib.pbkdf2_hmac(
+        "sha256",
+        password.encode("utf-8"),
+        bytes.fromhex(salt),
+        310000
+    )
+
+    return (
+        f"pbkdf2_sha256$310000${salt}$"
+        f"{password_hash.hex()}"
+    )
+
+
+# Kiểm tra mật khẩu
+def verify_password(password: str, stored_hash: str) -> bool:
+    try:
+        algorithm, iterations, salt, expected_hash = stored_hash.split("$")
+
+        if algorithm != "pbkdf2_sha256":
+            return False
+
+        actual_hash = hashlib.pbkdf2_hmac(
+            "sha256",
+            password.encode("utf-8"),
+            bytes.fromhex(salt),
+            int(iterations)
+        )
+
+        return hmac.compare_digest(
+            actual_hash.hex(),
+            expected_hash
+        )
+
+    except (ValueError, TypeError):
+        return False
+
+
+# API ĐĂNG KÝ
+@app.post("/api/register")
+def register_account(payload: AuthRequest):
+
+    username = payload.username.strip()
+
+    if len(username) < 3:
+        raise HTTPException(
+            status_code=400,
+            detail="Tên đăng nhập phải có ít nhất 3 ký tự."
+        )
+
+    conn = get_db_connection()
+
+    try:
+        with conn.cursor() as cur:
+
+            cur.execute("""
+                SELECT id
+                FROM users
+                WHERE LOWER(username) = LOWER(%s)
+            """, (username,))
+
+            if cur.fetchone():
+                raise HTTPException(
+                    status_code=409,
+                    detail="Tên đăng nhập đã tồn tại."
+                )
+
+            password_hash = hash_password(payload.password)
+
+            cur.execute("""
+                INSERT INTO users (username, password_hash)
+                VALUES (%s, %s)
+            """, (username, password_hash))
+
+        conn.commit()
+
+        return {
+            "message": "Đăng ký tài khoản thành công!"
+        }
+
+    except HTTPException:
+        conn.rollback()
+        raise
+
+    except Exception:
+        conn.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail="Không thể tạo tài khoản."
+        )
+
+    finally:
+        conn.close()
+
+
+# API ĐĂNG NHẬP
+@app.post("/api/login")
+def login_account(
+    payload: AuthRequest,
+    request: Request
+):
+
+    username = payload.username.strip()
+
+    conn = get_db_connection()
+
+    try:
+        with conn.cursor() as cur:
+            cur.execute("""
+                SELECT id, username, password_hash
+                FROM users
+                WHERE LOWER(username) = LOWER(%s)
+            """, (username,))
+
+            user = cur.fetchone()
+
+    finally:
+        conn.close()
+
+    if not user or not verify_password(
+        payload.password,
+        user[2]
+    ):
+        raise HTTPException(
+            status_code=401,
+            detail="Tên đăng nhập hoặc mật khẩu không đúng."
+        )
+
+    request.session.clear()
+
+    request.session["user_id"] = user[0]
+    request.session["username"] = user[1]
+
+    return {
+        "message": "Đăng nhập thành công!",
+        "username": user[1]
+    }
+
+
+# API ĐĂNG XUẤT
+@app.post("/api/logout")
+def logout_account(request: Request):
+
+    request.session.clear()
+
+    return {
+        "message": "Đăng xuất thành công!"
+    }
 # 4. Mô hình dữ liệu đầu vào
-# ============================================================
+
 
 class PredictionRequest(BaseModel):
     features: dict[str, float] = Field(
@@ -97,10 +292,7 @@ class PredictionRequest(BaseModel):
         description="Exactly 30 named numeric features"
     )
 
-
-# ============================================================
 # 5. Mô hình dữ liệu đầu ra
-# ============================================================
 
 class PredictionResponse(BaseModel):
     predicted_class: int
@@ -111,9 +303,7 @@ class PredictionResponse(BaseModel):
     warning: str
 
 
-# ============================================================
 # 6. Kiểm tra 30 đặc trưng và tạo vector đầu vào
-# ============================================================
 
 def build_vector(payload: PredictionRequest) -> np.ndarray:
 
@@ -172,10 +362,7 @@ def build_vector(payload: PredictionRequest) -> np.ndarray:
 
     return values
 
-
-# ============================================================
 # 7. GET /
-# ============================================================
 
 @app.get("/", response_class=HTMLResponse)
 def root(request: Request):
@@ -352,9 +539,7 @@ def chatbot_page(request: Request):
         name="chatbot.html",
         context={}
     )
-# ============================================================
 # 8. GET /health
-# ============================================================
 
 @app.get("/health")
 def health():
@@ -364,10 +549,7 @@ def health():
         "model_version": metadata["model_version"]
     }
 
-
-# ============================================================
 # 9. GET /metadata
-# ============================================================
 
 @app.get("/metadata")
 def get_metadata():

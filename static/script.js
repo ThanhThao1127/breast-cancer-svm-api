@@ -1,47 +1,52 @@
-
-// ======================================================
-// 1. TÀI KHOẢN DEMO
-// ======================================================
-
-const defaultPassword = "123456";
-
-function getPassword() {
-    return sessionStorage.getItem("demoPassword") || defaultPassword;
-}
-
-
-// ======================================================
-// 2. ĐĂNG NHẬP
-// ======================================================
+// ĐĂNG NHẬP
 
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
-    loginForm.addEventListener("submit", function (event) {
+    loginForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const username = document.getElementById("username").value.trim();
         const password = document.getElementById("password").value;
         const message = document.getElementById("loginMessage");
 
-        if (username === "admin" && password === getPassword()) {
+        message.style.color = "#555";
+        message.textContent = "Đang kiểm tra tài khoản...";
+
+        try {
+            const response = await fetch("/api/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username,
+                    password: password
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Đăng nhập thất bại.");
+            }
+
             message.style.color = "green";
             message.textContent = "Đăng nhập thành công!";
 
             setTimeout(function () {
                 window.location.href = "/dashboard";
             }, 500);
-        } else {
+
+        } catch (error) {
             message.style.color = "red";
-            message.textContent = "Tên đăng nhập hoặc mật khẩu không đúng!";
+            message.textContent = error.message || "Không thể kết nối máy chủ.";
         }
     });
 }
 
+// QUÊN MẬT KHẨU
 
-// ======================================================
-// 3. QUÊN MẬT KHẨU
-// ======================================================
 
 const forgotForm = document.getElementById("forgotPasswordForm");
 
@@ -84,9 +89,8 @@ if (forgotForm) {
 }
 
 
-// ======================================================
-// 4. DỮ LIỆU TRỢ LÝ BREASTCARE
-// ======================================================
+// DỮ LIỆU TRỢ LÝ BREASTCARE
+
 
 const chatbotAnswers = [
     {
@@ -206,9 +210,9 @@ Việc thăm khám giúp xác định nguyên nhân và lựa chọn hướng x�
 ];
 
 
-// ======================================================
-// 5. TÌM CÂU TRẢ LỜI
-// ======================================================
+
+// TÌM CÂU TRẢ LỜI
+
 
 function normalizeText(text) {
     return text
@@ -246,9 +250,9 @@ Bạn cũng nên tham khảo ý kiến nhân viên y tế đối với các vấ
 }
 
 
-// ======================================================
-// 6. HIỂN THỊ TIN NHẮN
-// ======================================================
+
+// HIỂN THỊ TIN NHẮN
+
 
 const chatForm = document.getElementById("chatForm");
 const chatInput = document.getElementById("chatInput");
@@ -276,9 +280,8 @@ function addChatMessage(message, type) {
 }
 
 
-// ======================================================
-// 7. GỬI CÂU HỎI
-// ======================================================
+
+// GỬI CÂU HỎI
 
 function sendChatMessage(question) {
     if (!chatMessages || !question.trim()) {
@@ -309,9 +312,9 @@ if (chatForm && chatInput && chatMessages) {
 }
 
 
-// ======================================================
-// 8. NHẤN VÀO 10 CÂU HỎI GỢI Ý
-// ======================================================
+
+// NHẤN VÀO 10 CÂU HỎI GỢI Ý
+
 
 const questionButtons = document.querySelectorAll(".question-item");
 
@@ -320,12 +323,15 @@ questionButtons.forEach(function (button) {
         sendChatMessage(button.textContent.trim());
     });
 });
-// ================= ĐĂNG KÝ TÀI KHOẢN =================
+
+// ======================================================
+// ĐĂNG KÝ TÀI KHOẢN
+// ======================================================
 
 const registerForm = document.getElementById("registerForm");
 
 if (registerForm) {
-    registerForm.addEventListener("submit", function (event) {
+    registerForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const username = document.getElementById("regUsername").value.trim();
@@ -333,24 +339,63 @@ if (registerForm) {
         const confirmPassword = document.getElementById("confirmPassword").value;
         const message = document.getElementById("registerMessage");
 
-        // Kiểm tra tên đăng nhập
         if (!username || !password || !confirmPassword) {
+            message.style.color = "red";
             message.textContent = "Vui lòng nhập đầy đủ thông tin.";
             return;
         }
 
-        // Kiểm tra mật khẩu
+        if (username.length < 3) {
+            message.style.color = "red";
+            message.textContent = "Tên đăng nhập phải có ít nhất 3 ký tự.";
+            return;
+        }
+
         if (password.length < 6) {
+            message.style.color = "red";
             message.textContent = "Mật khẩu phải có ít nhất 6 ký tự.";
             return;
         }
 
-        // Kiểm tra xác nhận mật khẩu
         if (password !== confirmPassword) {
+            message.style.color = "red";
             message.textContent = "Mật khẩu xác nhận không khớp.";
             return;
         }
 
-        message.textContent = "Thông tin hợp lệ! Chức năng lưu tài khoản sẽ được bổ sung khi kết nối SQL.";
+        message.style.color = "#555";
+        message.textContent = "Đang tạo tài khoản...";
+
+        try {
+            const response = await fetch("/api/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username,
+                    password: password
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Đăng ký thất bại.");
+            }
+
+            message.style.color = "green";
+            message.textContent = "Đăng ký thành công! Đang chuyển đến đăng nhập...";
+
+            registerForm.reset();
+
+            setTimeout(function () {
+                window.location.href = "/";
+            }, 1200);
+
+        } catch (error) {
+            message.style.color = "red";
+            message.textContent = error.message || "Không thể kết nối máy chủ.";
+        }
     });
 }
