@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -6,6 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dự đoán SVM | BreastCare</title>
     <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .guest-banner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+        .guest-banner-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 13px;
+            border-radius: 10px;
+            background: #0284c7;
+            color: #fff;
+            font-weight: 600;
+            font-size: 13px;
+            text-decoration: none;
+        }
+        .guest-banner-btn:hover {
+            background: #0369a1;
+        }
+        .result-guest-note {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #1e3a8a;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 8px 12px;
+            border-radius: 10px;
+        }
+    </style>
 </head>
 <body class="app-page">
 
@@ -21,33 +59,31 @@
 
         <p class="menu-label">MENU CHÍNH</p>
 
+        <nav class="side-menu">
+            <a href="/dashboard" class="menu-item">
+                <span>⌂</span> Trang chủ
+            </a>
 
-<nav class="side-menu">
-    <a href="/dashboard" class="menu-item">
-        <span>⌂</span> Trang chủ
-    </a>
+            <a href="/overview" class="menu-item">
+                <span>♡</span> Tổng quan ung thư vú
+            </a>
 
-    <a href="/overview" class="menu-item">
-        <span>♡</span> Tổng quan ung thư vú
-    </a>
+            <a href="/predict" class="menu-item active">
+                <span>✿</span> Dự đoán SVM
+            </a>
 
-    <a href="/predict" class="menu-item active">
-        <span>✿</span> Dự đoán SVM
-    </a>
+            <a href="/history" class="menu-item">
+                <span>▤</span> Lịch sử dự đoán
+            </a>
 
-    <a href="/history" class="menu-item">
-        <span>▤</span> Lịch sử dự đoán
-    </a>
+            <a href="/chatbot" class="menu-item">
+                <span>✧</span> Trợ lý AI
+            </a>
 
-    <a href="/chatbot" class="menu-item">
-        <span>✧</span> Trợ lý AI
-    </a>
-
-    <a href="/account" class="menu-item">
-        <span>☻</span> Tài khoản
-    </a>
-</nav>
-
+            <a href="/account" class="menu-item">
+                <span>☻</span> Tài khoản
+            </a>
+        </nav>
 
         <div class="sidebar-bottom">
             <div class="sidebar-note">
@@ -55,7 +91,11 @@
                 <p>Quan tâm hôm nay,<br>khỏe mạnh ngày mai.</p>
             </div>
 
-            <a href="/logout" class="logout-link">↪ Đăng xuất</a>
+            {% if guest_mode %}
+                <a href="https://central-sso.onrender.com" class="logout-link">↪ Đăng nhập SSO</a>
+            {% else %}
+                <a href="/logout" class="logout-link">↪ Đăng xuất</a>
+            {% endif %}
         </div>
     </aside>
 
@@ -71,11 +111,25 @@
             <div class="welcome-user">
                 <div class="user-avatar">♡</div>
                 <div>
-                    <strong>Xin chào!</strong>
-                    <p>Cùng khám phá mô hình SVM</p>
+                    {% if guest_mode %}
+                        <strong>Chế độ khách</strong>
+                        <p>Dự đoán thử · Chưa lưu lịch sử</p>
+                    {% else %}
+                        <strong>Xin chào!</strong>
+                        <p>Cùng khám phá mô hình SVM</p>
+                    {% endif %}
                 </div>
             </div>
         </header>
+
+        {% if guest_mode %}
+        <div class="guest-banner">
+            <span>
+                Bạn đang ở <strong>Chế độ khách</strong>: vẫn nhập 30 chỉ số và dự đoán bình thường, nhưng kết quả sẽ không được lưu vào lịch sử cá nhân.
+            </span>
+            <a href="https://central-sso.onrender.com" class="guest-banner-btn">Đăng nhập SSO</a>
+        </div>
+        {% endif %}
 
         <!-- GIỚI THIỆU -->
         <section class="predict-intro">
@@ -101,56 +155,47 @@
                 </div>
 
                 <div class="predict-feature-grid">
-    <div class="feature-field">
-        <label>Radius mean – Bán kính trung bình</label>
-        <input type="number" step="any" name="radius_mean" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Texture mean – Độ biến thiên kết cấu trung bình</label>
-        <input type="number" step="any" name="texture_mean" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Perimeter mean – Chu vi trung bình</label>
-        <input type="number" step="any" name="perimeter_mean" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Area mean – Diện tích trung bình</label>
-        <input type="number" step="any" name="area_mean" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Smoothness mean – Độ nhẵn trung bình</label>
-        <input type="number" step="any" name="smoothness_mean" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Compactness mean – Độ đặc trung bình</label>
-        <input type="number" step="any" name="compactness_mean" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Concavity mean – Độ lõm trung bình</label>
-        <input type="number" step="any" name="concavity_mean" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Concave points mean – Số điểm lõm trung bình</label>
-        <input type="number" step="any" name="concave_points_mean" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Symmetry mean – Độ đối xứng trung bình</label>
-        <input type="number" step="any" name="symmetry_mean" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Fractal dimension mean – Chiều đo Fractal trung bình</label>
-        <input type="number" step="any" name="fractal_dimension_mean" required>
-    </div>
-</div>
+                    <div class="feature-field">
+                        <label>Radius mean – Bán kính trung bình</label>
+                        <input type="number" step="any" name="radius_mean" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Texture mean – Độ biến thiên kết cấu trung bình</label>
+                        <input type="number" step="any" name="texture_mean" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Perimeter mean – Chu vi trung bình</label>
+                        <input type="number" step="any" name="perimeter_mean" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Area mean – Diện tích trung bình</label>
+                        <input type="number" step="any" name="area_mean" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Smoothness mean – Độ nhẵn trung bình</label>
+                        <input type="number" step="any" name="smoothness_mean" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Compactness mean – Độ đặc trung bình</label>
+                        <input type="number" step="any" name="compactness_mean" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Concavity mean – Độ lõm trung bình</label>
+                        <input type="number" step="any" name="concavity_mean" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Concave points mean – Số điểm lõm trung bình</label>
+                        <input type="number" step="any" name="concave_points_mean" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Symmetry mean – Độ đối xứng trung bình</label>
+                        <input type="number" step="any" name="symmetry_mean" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Fractal dimension mean – Chiều đo Fractal trung bình</label>
+                        <input type="number" step="any" name="fractal_dimension_mean" required>
+                    </div>
+                </div>
             </section>
 
             <!-- NHÓM 2 -->
@@ -164,56 +209,47 @@
                 </div>
 
                 <div class="predict-feature-grid">
-    <div class="feature-field">
-        <label>Radius SE – Sai số chuẩn của bán kính</label>
-        <input type="number" step="any" name="radius_se" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Texture SE – Sai số chuẩn của kết cấu</label>
-        <input type="number" step="any" name="texture_se" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Perimeter SE – Sai số chuẩn của chu vi</label>
-        <input type="number" step="any" name="perimeter_se" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Area SE – Sai số chuẩn của diện tích</label>
-        <input type="number" step="any" name="area_se" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Smoothness SE – Sai số chuẩn của độ nhẵn</label>
-        <input type="number" step="any" name="smoothness_se" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Compactness SE – Sai số chuẩn của độ đặc</label>
-        <input type="number" step="any" name="compactness_se" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Concavity SE – Sai số chuẩn của độ lõm</label>
-        <input type="number" step="any" name="concavity_se" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Concave points SE – Sai số chuẩn của số điểm lõm</label>
-        <input type="number" step="any" name="concave_points_se" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Symmetry SE – Sai số chuẩn của độ đối xứng</label>
-        <input type="number" step="any" name="symmetry_se" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Fractal dimension SE – Sai số chuẩn của chiều đo Fractal</label>
-        <input type="number" step="any" name="fractal_dimension_se" required>
-    </div>
-</div>
+                    <div class="feature-field">
+                        <label>Radius SE – Sai số chuẩn của bán kính</label>
+                        <input type="number" step="any" name="radius_se" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Texture SE – Sai số chuẩn của kết cấu</label>
+                        <input type="number" step="any" name="texture_se" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Perimeter SE – Sai số chuẩn của chu vi</label>
+                        <input type="number" step="any" name="perimeter_se" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Area SE – Sai số chuẩn của diện tích</label>
+                        <input type="number" step="any" name="area_se" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Smoothness SE – Sai số chuẩn của độ nhẵn</label>
+                        <input type="number" step="any" name="smoothness_se" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Compactness SE – Sai số chuẩn của độ đặc</label>
+                        <input type="number" step="any" name="compactness_se" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Concavity SE – Sai số chuẩn của độ lõm</label>
+                        <input type="number" step="any" name="concavity_se" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Concave points SE – Sai số chuẩn của số điểm lõm</label>
+                        <input type="number" step="any" name="concave_points_se" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Symmetry SE – Sai số chuẩn của độ đối xứng</label>
+                        <input type="number" step="any" name="symmetry_se" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Fractal dimension SE – Sai số chuẩn của chiều đo Fractal</label>
+                        <input type="number" step="any" name="fractal_dimension_se" required>
+                    </div>
+                </div>
             </section>
 
             <!-- NHÓM 3 -->
@@ -227,56 +263,47 @@
                 </div>
 
                 <div class="predict-feature-grid">
-    <div class="feature-field">
-        <label>Radius worst – Bán kính lớn nhất</label>
-        <input type="number" step="any" name="radius_worst" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Texture worst – Độ biến thiên kết cấu lớn nhất</label>
-        <input type="number" step="any" name="texture_worst" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Perimeter worst – Chu vi lớn nhất</label>
-        <input type="number" step="any" name="perimeter_worst" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Area worst – Diện tích lớn nhất</label>
-        <input type="number" step="any" name="area_worst" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Smoothness worst – Độ nhẵn lớn nhất</label>
-        <input type="number" step="any" name="smoothness_worst" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Compactness worst – Độ đặc lớn nhất</label>
-        <input type="number" step="any" name="compactness_worst" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Concavity worst – Độ lõm lớn nhất</label>
-        <input type="number" step="any" name="concavity_worst" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Concave points worst – Số điểm lõm lớn nhất</label>
-        <input type="number" step="any" name="concave_points_worst" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Symmetry worst – Độ đối xứng lớn nhất</label>
-        <input type="number" step="any" name="symmetry_worst" required>
-    </div>
-
-    <div class="feature-field">
-        <label>Fractal dimension worst – Chiều đo Fractal lớn nhất</label>
-        <input type="number" step="any" name="fractal_dimension_worst" required>
-    </div>
-</div>
+                    <div class="feature-field">
+                        <label>Radius worst – Bán kính lớn nhất</label>
+                        <input type="number" step="any" name="radius_worst" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Texture worst – Độ biến thiên kết cấu lớn nhất</label>
+                        <input type="number" step="any" name="texture_worst" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Perimeter worst – Chu vi lớn nhất</label>
+                        <input type="number" step="any" name="perimeter_worst" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Area worst – Diện tích lớn nhất</label>
+                        <input type="number" step="any" name="area_worst" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Smoothness worst – Độ nhẵn lớn nhất</label>
+                        <input type="number" step="any" name="smoothness_worst" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Compactness worst – Độ đặc lớn nhất</label>
+                        <input type="number" step="any" name="compactness_worst" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Concavity worst – Độ lõm lớn nhất</label>
+                        <input type="number" step="any" name="concavity_worst" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Concave points worst – Số điểm lõm lớn nhất</label>
+                        <input type="number" step="any" name="concave_points_worst" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Symmetry worst – Độ đối xứng lớn nhất</label>
+                        <input type="number" step="any" name="symmetry_worst" required>
+                    </div>
+                    <div class="feature-field">
+                        <label>Fractal dimension worst – Chiều đo Fractal lớn nhất</label>
+                        <input type="number" step="any" name="fractal_dimension_worst" required>
+                    </div>
+                </div>
             </section>
 
             <div class="predict-actions">
@@ -307,46 +334,38 @@ const result = document.getElementById("predictionResult");
 form.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    // Lấy đầy đủ 30 giá trị từ form
-    // Lấy đầy đủ 30 giá trị và chuyển tên biến theo metadata của mô hình
-const features = {};
+    const features = {};
 
-form.querySelectorAll("input[name]").forEach(input => {
-    let featureName = input.name;
+    form.querySelectorAll("input[name]").forEach(input => {
+        let featureName = input.name;
 
-    // Chuyển tên nhóm mean
-    if (featureName.endsWith("_mean")) {
-        featureName = "mean " + featureName.replace("_mean", "").replace(/_/g, " ");
-    }
+        if (featureName.endsWith("_mean")) {
+            featureName = "mean " + featureName.replace("_mean", "").replace(/_/g, " ");
+        } else if (featureName.endsWith("_se")) {
+            featureName = featureName.replace("_se", "").replace(/_/g, " ") + " error";
+        } else if (featureName.endsWith("_worst")) {
+            featureName = "worst " + featureName.replace("_worst", "").replace(/_/g, " ");
+        }
 
-    // Chuyển tên nhóm SE thành error
-    else if (featureName.endsWith("_se")) {
-        featureName = featureName.replace("_se", "").replace(/_/g, " ") + " error";
-    }
+        features[featureName] = Number(input.value);
+    });
 
-    // Chuyển tên nhóm worst
-    else if (featureName.endsWith("_worst")) {
-        featureName = "worst " + featureName.replace("_worst", "").replace(/_/g, " ");
-    }
-
-    features[featureName] = Number(input.value);
-});
-
-    // Hiển thị trạng thái đang xử lý
     result.innerHTML = `
         <h2>♡ Kết quả dự đoán</h2>
         <p>Đang phân tích dữ liệu bằng mô hình SVM...</p>
     `;
 
     try {
+        const headers = { "Content-Type": "application/json" };
+        const ssoToken = localStorage.getItem("sso_token");
+        if (ssoToken) {
+            headers["Authorization"] = `Bearer ${ssoToken}`;
+        }
+
         const response = await fetch("/predict", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                features: features
-            })
+            headers,
+            body: JSON.stringify({ features })
         });
 
         const data = await response.json();
@@ -361,14 +380,15 @@ form.querySelectorAll("input[name]").forEach(input => {
 
         const malignant = (data.probability_malignant * 100).toFixed(2);
         const benign = (data.probability_benign * 100).toFixed(2);
-
         const isMalignant = Number(data.predicted_class) === 0;
+        const guestNote = data.guest_mode
+            ? `<p class="result-guest-note">Chế độ khách: kết quả này không được lưu vào lịch sử. Đăng nhập SSO để lưu lịch sử cá nhân.</p>`
+            : "";
 
         result.innerHTML = `
             <h2>♡ Kết quả dự đoán</h2>
 
             <div class="result-card ${isMalignant ? 'malignant' : 'benign'}">
-
                 <div class="result-icon">
                     ${isMalignant ? '!' : '♡'}
                 </div>
@@ -385,21 +405,20 @@ form.querySelectorAll("input[name]").forEach(input => {
                             <span>Malignant</span>
                             <strong>${malignant}%</strong>
                         </div>
-
                         <div>
                             <span>Benign</span>
                             <strong>${benign}%</strong>
                         </div>
                     </div>
 
+                    ${guestNote}
+
                     <p class="result-warning">
                         ${data.warning}
                     </p>
                 </div>
-
             </div>
         `;
-
     } catch (error) {
         result.innerHTML = `
             <h2>♡ Kết quả dự đoán</h2>
@@ -410,7 +429,6 @@ form.querySelectorAll("input[name]").forEach(input => {
     }
 });
 
-// Xóa dữ liệu và đưa kết quả về trạng thái ban đầu
 form.addEventListener("reset", function() {
     setTimeout(() => {
         result.innerHTML = `
@@ -420,6 +438,168 @@ form.addEventListener("reset", function() {
     }, 0);
 });
 </script>
+<div id="tt-hub-dock" data-current-da="da2">
+  <style>
+    #tt-hub-dock {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 99999;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    }
+    #tt-hub-dock .tt-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.32);
+      backdrop-filter: blur(8px);
+    }
+    #tt-hub-dock .tt-toggle:hover {
+      background: #0f172a;
+      border-color: #38bdf8;
+    }
+    #tt-hub-dock .tt-menu {
+      display: none;
+      position: absolute;
+      left: 0;
+      bottom: 48px;
+      width: 280px;
+      padding: 8px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.96);
+      color: #e2e8f0;
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45);
+      backdrop-filter: blur(10px);
+    }
+    #tt-hub-dock.open .tt-menu {
+      display: block;
+    }
+    #tt-hub-dock .tt-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      color: #f1f5f9;
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    #tt-hub-dock .tt-item:hover {
+      background: rgba(56, 189, 248, 0.14);
+    }
+    #tt-hub-dock .tt-item.active {
+      background: rgba(2, 132, 199, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    #tt-hub-dock .tt-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #38bdf8;
+      flex-shrink: 0;
+    }
+    #tt-hub-dock .tt-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      flex-shrink: 0;
+    }
+    #tt-hub-dock .tt-foot {
+      margin-top: 6px;
+      padding: 8px 10px 4px;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    #tt-hub-dock .tt-auth-link {
+      color: #7dd3fc;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    #tt-hub-dock .tt-auth-link:hover {
+      text-decoration: underline;
+    }
+  </style>
 
+  <div class="tt-menu" role="menu"></div>
+  <button type="button" class="tt-toggle" aria-expanded="false">
+    <span>Hub · DA1–DA4</span>
+  </button>
+
+  <script>
+    (function () {
+      const HUB_URL = "https://central-hub-0jsk.onrender.com";
+      const SSO_URL = "https://central-sso.onrender.com";
+      const ITEMS = [
+        { id: "da1", code: "DA1", label: "Phân loại hoa Iris (SVM)", url: "https://iris-fastapi-5myq.onrender.com" },
+        { id: "da2", code: "DA2", label: "Chẩn đoán ung thư vú (SVM)", url: "https://breast-cancer-svm-api-f3vr.onrender.com" },
+        { id: "da3", code: "DA3", label: "Dự báo chất lượng không khí realtime", url: "https://air-quality-forecast-platform-818y.onrender.com" },
+        { id: "da4", code: "DA4", label: "MovieMatch – gợi ý phim", url: "https://moviematch-kxlm.onrender.com" }
+      ];
+
+      const root = document.getElementById("tt-hub-dock");
+      const currentId = root.dataset.currentDa || "";
+      const menu = root.querySelector(".tt-menu");
+      const toggle = root.querySelector(".tt-toggle");
+
+      function withToken(rawUrl) {
+        const token = localStorage.getItem("sso_token");
+        const u = new URL(rawUrl);
+        if (token && !u.searchParams.get("sso_token")) {
+          u.searchParams.set("sso_token", token);
+        }
+        return u.toString();
+      }
+
+      const hasToken = Boolean(localStorage.getItem("sso_token"));
+      const returnUrl = encodeURIComponent(window.location.href);
+
+      menu.innerHTML = `
+        <a class="tt-item" href="${HUB_URL}">
+          <span class="tt-dot"></span>
+          <span>Về trang chủ Hub</span>
+        </a>
+        ${ITEMS.map((it) => `
+          <a class="tt-item ${it.id === currentId ? "active" : ""}" href="${withToken(it.url)}">
+            <span class="tt-dot"></span>
+            <span class="tt-code">${it.code}</span>
+            <span>${it.label}</span>
+          </a>
+        `).join("")}
+        <div class="tt-foot">
+          <span style="color:#94a3b8;">${hasToken ? "Đã có token SSO" : "Chưa đăng nhập"}</span>
+          <a class="tt-auth-link" href="${SSO_URL}/?redirect_uri=${returnUrl}">Đăng nhập chung</a>
+        </div>
+      `;
+
+      toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = root.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!root.contains(e.target)) {
+          root.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    })();
+  </script>
+</div>
 </body>
 </html>

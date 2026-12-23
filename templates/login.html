@@ -31,31 +31,70 @@
                     required
                 >
 
-<label for="password">Mật khẩu</label>
-<input
-    type="password"
-    id="password"
-    placeholder="Nhập mật khẩu"
-    required
->
+                <label for="password">Mật khẩu</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Nhập mật khẩu"
+                    required
+                >
 
-<div class="forgot-password">
-    <a href="/forgot-password">Quên mật khẩu?</a>
-</div>
-
+                <div class="forgot-password">
+                    <a href="/forgot-password">Quên mật khẩu?</a>
+                </div>
 
                 <button type="submit">Đăng nhập</button>
+
+                <a href="https://central-sso.onrender.com/?redirect_uri=https%3A%2F%2Fbreast-cancer-svm-api-f3vr.onrender.com"
+                   style="display: block; margin-top: 10px; padding: 10px 14px; text-align: center; text-decoration: none; border-radius: 8px; border: 1px solid currentColor; font-weight: 600;">
+                    Đăng nhập với SSO
+                </a>
+
+                <a href="/dashboard"
+                   style="display: block; margin-top: 8px; padding: 10px 14px; text-align: center; text-decoration: none; border-radius: 8px; background: #eff6ff; color: #1d4ed8; font-weight: 600;">
+                    Tiếp tục với chế độ Khách
+                </a>
+
                 <p id="loginMessage"></p>
             </form>
 
             <p class="register-text">
-    Chưa có tài khoản?
-    <a href="/register">Đăng ký</a>
-</p>
+                Chưa có tài khoản?
+                <a href="/register">Đăng ký</a>
+            </p>
         </div>
     </div>
 
     <script src="/static/script.js"></script>
+    <script src="/static/sso_client.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const msgEl = document.getElementById("loginMessage");
+        const state = await initSsoSession();
+        if (state.authenticated && getSsoToken()) {
+          try {
+            const res = await fetch("/api/auth/sso-session", {
+              method: "POST",
+              headers: buildAuthHeaders(),
+              credentials: "include"
+            });
+            if (res.ok) {
+              window.location.href = "/dashboard";
+            } else {
+              const errText = await res.text();
+              if (msgEl) {
+                msgEl.textContent = `Đăng nhập SSO thất bại (${res.status}): ${errText}`;
+                msgEl.style.color = "#dc2626";
+              }
+            }
+          } catch (err) {
+            if (msgEl) {
+              msgEl.textContent = `Lỗi kết nối SSO session: ${err.message}`;
+              msgEl.style.color = "#dc2626";
+            }
+          }
+        }
+      });
+    </script>
 </body>
 </html>
-
