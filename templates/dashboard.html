@@ -224,15 +224,8 @@
                 el.href = `${SSO_URL}/?redirect_uri=${encodeURIComponent(callbackUrl)}`;
             });
 
-            const params = new URLSearchParams(window.location.search);
-            const ssoToken = params.get("sso_token");
-            if (ssoToken) {
-                localStorage.setItem("sso_token", ssoToken);
-                // Xóa query sso_token khỏi thanh địa chỉ để tránh giữ token trên URL
-                params.delete("sso_token");
-                const cleanQuery = params.toString();
-                const cleanUrl = `${window.location.pathname}${cleanQuery ? `?${cleanQuery}` : ""}`;
-                window.history.replaceState({}, "", cleanUrl);
+            if (typeof initSsoSession === "function") {
+                initSsoSession();
             }
         })();
     </script>

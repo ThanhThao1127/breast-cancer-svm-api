@@ -49,7 +49,9 @@ function applySsoUsername(username) {
     document.querySelectorAll("[data-sso-logout-btn]").forEach((el) => {
         el.style.display = "";
     });
-    document.querySelectorAll(".guest-banner, .guest-notice-bar").forEach((el) => {
+    document.querySelectorAll(
+        ".guest-banner, .guest-notice-bar, [data-guest-banner], .guest-mode-card"
+    ).forEach((el) => {
         el.style.display = "none";
     });
 }
@@ -60,7 +62,11 @@ async function syncBackendSession(token) {
         const res = await fetch("/api/auth/sso-session", {
             method: "POST",
             credentials: "include",
-            headers: buildAuthHeaders({ "Content-Type": "application/json" }),
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`,
+                "X-App-Id": APP_ID,
+            },
         });
         return res.ok;
     } catch (err) {
@@ -78,6 +84,7 @@ async function syncSsoTokenFromUrl() {
     url.searchParams.delete("sso_token");
     window.history.replaceState({}, "", url.toString());
 
+    let uname = "";
     try {
         const res = await fetch(`${SSO_BASE_URL}/api/auth/me`, {
             headers: { Authorization: `Bearer ${token}` },
@@ -86,23 +93,31 @@ async function syncSsoTokenFromUrl() {
             const data = await res.json();
             const me = data.user || data;
             const uid = me.id ?? me.user_id ?? "";
-            const uname = me.full_name || me.name || me.username || me.email || "Tài khoản SSO";
+            uname = me.full_name || me.name || me.username || me.email || "Tài khoản SSO";
             if (uid !== "") localStorage.setItem("user_id", String(uid));
             localStorage.setItem("sso_role", me.role || "user");
             applySsoUsername(uname);
         } else if (res.status === 401) {
             clearSsoSession();
+            return false;
         }
     } catch (err) {
         console.warn("Không lấy được thông tin user từ SSO:", err);
     }
 
-    await syncBackendSession(token);
+    const synced = await syncBackendSession(token);
+    if (synced) {
+        window.location.reload();
+    }
     return true;
 }
 
 async function initSsoSession() {
     const hadUrlToken = await syncSsoTokenFromUrl();
+    if (hadUrlToken) {
+        return { authenticated: true };
+    }
+
     const token = getSsoToken();
     if (!token) {
         return { authenticated: false };
@@ -131,11 +146,13 @@ async function initSsoSession() {
         localStorage.setItem("sso_role", me.role || "user");
         applySsoUsername(uname);
 
-        if (!hadUrlToken) {
-            await syncBackendSession(token);
-        }
+        await syncBackendSession(token);
         return { authenticated: true, user: me };
     } catch (err) {
         return { authenticated: Boolean(cachedName) };
     }
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+    initSsoSession();
+});
