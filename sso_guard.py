@@ -2,9 +2,17 @@ import os
 import httpx
 from fastapi import Header, HTTPException
 
-SSO_VERIFY_URL = os.getenv("SSO_VERIFY_URL", "http://127.0.0.1:8010/api/auth/verify")
-SSO_LOGIN_URL = os.getenv("SSO_LOGIN_URL", "http://127.0.0.1:8010")
-SSO_TIMEOUT = float(os.getenv("SSO_TIMEOUT", "4.0"))
+DEFAULT_SSO_BASE_URL = "https://central-sso.onrender.com"
+
+SSO_VERIFY_URL = os.getenv(
+    "SSO_VERIFY_URL",
+    f"{DEFAULT_SSO_BASE_URL}/api/auth/verify",
+).rstrip("/")
+SSO_LOGIN_URL = os.getenv(
+    "SSO_LOGIN_URL",
+    DEFAULT_SSO_BASE_URL,
+).rstrip("/")
+SSO_TIMEOUT = float(os.getenv("SSO_TIMEOUT", "15.0"))
 
 
 def create_sso_dependency(app_id: str):
@@ -44,11 +52,10 @@ def create_sso_dependency(app_id: str):
                 status_code=503,
                 detail="Dịch vụ SSO phản hồi chậm (timeout). Vui lòng thử lại sau.",
             )
-        except httpx.RequestError:
-            # Chống sập dây chuyền: SSO sập/ngủ đông không làm sập API dự án
+        except httpx.RequestError as exc:
             raise HTTPException(
                 status_code=503,
-                detail="Dịch vụ SSO hiện tạm ngưng. Vui lòng thử lại sau.",
+                detail=f"Dịch vụ SSO hiện tạm ngưng ({exc.__class__.__name__}). Vui lòng thử lại sau.",
             )
 
         if response.status_code != 200:

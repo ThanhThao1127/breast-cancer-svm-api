@@ -50,7 +50,7 @@ SESSION_SECRET = os.getenv(
     "SESSION_SECRET",
     "development-secret-key-change-before-deploy"
 )
-COOKIE_SECURE = os.getenv("COOKIE_SECURE", "false").lower() == "true"
+COOKIE_SECURE = os.getenv("COOKIE_SECURE", "true").lower() == "true"
 
 app.add_middleware(
     SessionMiddleware,
@@ -335,15 +335,24 @@ def create_sso_session(
     request: Request,
     sso_user: dict = Depends(verify_da2)
 ):
-    uid = sso_user.get("user_id")
-    username = sso_user.get("username") or sso_user.get("full_name")
+    payload = sso_user.get("user") if isinstance(sso_user, dict) and isinstance(sso_user.get("user"), dict) else sso_user
+    uid = payload.get("user_id") or payload.get("id")
+    username = (
+        payload.get("display_name")
+        or payload.get("username")
+        or payload.get("full_name")
+    )
+    auth_header = request.headers.get("Authorization", "")
+    token = auth_header.removeprefix("Bearer ").strip() if auth_header.startswith("Bearer ") else None
 
     request.session.clear()
     if uid is not None:
         request.session["user_id"] = uid
     if username:
         request.session["username"] = username
-    request.session["role"] = sso_user.get("role", "user")
+    request.session["role"] = payload.get("role", "user")
+    if token:
+        request.session["sso_token"] = token
 
     return {
         "ok": True,
